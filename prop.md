@@ -21,12 +21,7 @@ operator | description | arity
 not | negation | unary
 and | conjunction | n-ary
 or | disjunction | n-ary
-nand | negated and | binary
-nor | negated or | binary
 impl | implication | binary
-nimpl | negated implication | binary
-cimpl | converse implication | binary
-ncimpl | negated converse implication | binary
 equiv | equivalence | binary
 xor | exclusive or | binary
 ite | if-then-else | ternary
@@ -43,7 +38,7 @@ Is `phi` a well-formed proposition?
 
 The truth table of a proposition is represented as a map with the keys:   
 `:prop`  the proposition itself   
-`:header` a vector of the atoms and the last entry `:result`   
+`:header` a vector of the atoms and the last entry named `:result`   
 `:table` a vector of vectors of boolean assignments to the corresponding atom   
          in the header as well as the result of the evaluation.   
          
@@ -56,6 +51,14 @@ The truth table of a proposition is represented as a map with the keys:
 
 `(cnf phi)` transforms proposition `phi` to conjunctive normal form   
 `(cnf? phi)` checks whether `phi` is cnf
+
+Conjunctive normal form in lwb is defined as a formula of the form
+`(and (or ...) (or ...) (or ...) ...)` where the clauses contain
+only literals, no constants --
+or the trivially true or false formulae.
+
+I.e. in lwb when transforming formula to cnf, we reduce it to this
+standard form.
 
 ### Satisfiability 
 
@@ -82,4 +85,6 @@ Namespace `lwb.prop.cardinality`
 `(kof k coll)` -> a seq of clauses expressing that exactly k of the atoms in coll are true    
 `(oneof coll)` -> a seq of clauses expressing that exactly 1 atoms in coll is true
 
+### Examples
 
+Sudoku see namespace `lwb.prop.examples.sudoku`
