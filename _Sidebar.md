@@ -1,1 +1,1 @@
-[[link Propositional Logic|prop]]
+[[Propositional Logic|prop]]
