@@ -1,2 +1,5 @@
 * [[Home|Home]]
-* [[Propositional Logic|Propositional Logic]]
+* [[Propositional Logic|prop]]
+* [[Predicate Logic|pred]]
+* [[Natural Deduction|nd]]
+ 
