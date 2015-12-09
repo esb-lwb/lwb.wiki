@@ -1,2 +1,1 @@
-****
-lwb Logic Workbench by Burkhardt Renz, THM Mittelhessen
+lwb Logic Workbench - Tools for propositional and predicate logic by Burkhardt Renz and collaborators, THM Mittelhessen
