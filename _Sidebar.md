@@ -1,2 +1,2 @@
-[[Home|Home
+[[Home|Home]]
 [[Propositional Logic|Propositional Logic]]
