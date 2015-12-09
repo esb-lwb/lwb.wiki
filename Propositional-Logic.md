@@ -83,12 +83,3 @@ Namespace `lwb.prop.cardinality`
 `(oneof coll)` -> a seq of clauses expressing that exactly 1 atoms in coll is true
 
 
-# License
-
-Copyright (C) 2014 - 2015 by Burkhardt Renz, based on work of Markus Bader and
-Daniel Kirsten, Technische Hochschule Mittelhessen (THM).
-
-Distributed under the Eclipse Public License, the same as Clojure.
-
-lwb uses [SAT4J](http://www.sat4j.org), licensed under both the Eclipse Public License and the 
-GNU LGPL licence.
