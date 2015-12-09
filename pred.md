@@ -56,10 +56,10 @@ ite | if-then-else | ternary
 
 ### Quantors
 
-`forall` is the universal quantor, it is written in the form i.e.
+`forall` is the universal quantor, it is written in the form i.e.     
 `(forall [x y] (and (P x) (Q y)))` with unary predicates `P`and `Q`.
 
-`exists` is the existential quantor, it is written in the form i.e.
+`exists` is the existential quantor, it is written in the form i.e.     
 `(exists [x] (= (f x) (g x)))` with unary functions `f` and `g`.
 
 ## Functions for formulae
@@ -68,4 +68,4 @@ ite | if-then-else | ternary
   
 Is `phi` a well-formed formulae with respect to the signature `sig`?   
 `(wff? phi sig)` returns true or false   
-`(wff? phi sig :msg)` returns true or a message on the error in `phi`.   w
+`(wff? phi sig :msg)` returns true or a message on the error in `phi`.   
