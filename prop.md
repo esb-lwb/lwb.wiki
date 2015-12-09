@@ -94,5 +94,5 @@ Namespace `lwb.prop.examples.sudoku`
 A puzzle is represented as a vector of digits with an "." for an unknown value in 
 the puzzle
 
-`(solve puzzle)` solves a puzzle
+`(solve puzzle)` solves a puzzle        
 `(pretty-print puzzle)` prints a puzzle
