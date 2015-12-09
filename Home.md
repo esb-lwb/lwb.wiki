@@ -5,4 +5,15 @@ predicate logic. It is written in Clojure.
 
 lwb is a playground, it's work in progress.
 
-## Propositional Logic
+### Propositional Logic
+[[See here|Propositional Logic]]
+
+### License
+
+Copyright (C) 2014 - 2015 by Burkhardt Renz, Technische Hochschule Mittelhessen (THM).
+Contributions by Markus Bader, Daniel Kirsten and Tobias Völzel.
+
+Distributed under the Eclipse Public License, the same as Clojure.
+
+lwb uses [SAT4J](http://www.sat4j.org), licensed under both the Eclipse Public License and the 
+GNU LGPL licence.
