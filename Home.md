@@ -6,7 +6,16 @@ predicate logic. It is written in Clojure.
 lwb is a playground, it's work in progress.
 
 ### Propositional Logic
-[[See here|Propositional Logic]]
+
+[[More about propositional logic|prop]]
+
+### Predicate Logic
+
+[[More about predicate logic|pred]]
+
+### Natural Deduction
+
+[[More about natural deduction|nd]]
 
 ### License
 
