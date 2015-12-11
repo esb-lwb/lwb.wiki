@@ -24,7 +24,7 @@ a &#x2192; b   | (impl a b)
 &#x2203;x P(x) | (exists \[x\] (P x)) 
 *i:* a         | (at i a) 
 &#x20DE;a      | (always a) 
-  &#x20DD;a      | (asap a) 
+&#x25CB;a      | (asap a) 
 &#x20DF;a      | (sometime a) 
 a&#x1D4E4;b    | (until a b) 
 
