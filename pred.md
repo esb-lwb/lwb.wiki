@@ -4,7 +4,6 @@ Namespace `lwb.prep`
 
 We are using equality as a primitive logical symbol `=` i.e. our
 logic is _predicate logic with equality_
-
   
 ## Representation of formulae in Clojure
 
