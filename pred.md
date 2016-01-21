@@ -1,6 +1,10 @@
 # Predicate Logic
 
 Namespace `lwb.prep` 
+
+We are using equality as a primitive logical symbol `=` i.e. our
+logic is _predicate logic with equality_
+
   
 ## Representation of formulae in Clojure
 
@@ -42,8 +46,6 @@ It is also possible to define nullary functions as constants.
 
 Variables are represented as symbols which does not occur in the signature.
 
-
-
 ### The operators of predicate logic
 
 operator | description | arity
@@ -55,6 +57,10 @@ impl | implication | binary
 equiv | equivalence | binary
 xor | exclusive or | binary
 ite | if-then-else | ternary
+
+### Equality
+
+We have a distinguished predicate symbol `=` of arity 2
 
 ### Quantors
 
