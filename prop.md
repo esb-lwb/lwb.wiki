@@ -100,6 +100,7 @@ the puzzle
 #### Jabeh
 
 Namespace `lwb.prop.examples.sudoku`
+
 Look at [AMS Blog](http://blogs.ams.org/mathgradblog/2015/09/15/fresh-beginnings/) for rules and more information about Jabeh.
 
 A puzzle is represented as a map with the keys `:col-holes`, `:row-holes` and `:field`. The first two keys each return a list of the numbers of holes in the columns resp. the rows. The third list contains a matrix with  the entries.
