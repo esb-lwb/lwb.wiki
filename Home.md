@@ -17,4 +17,8 @@ lwb is a playground, it's work in progress.
 
 [[More about natural deduction|nd]]
 
+### Collaborators
+
+Markus Bader, Daniel Kirsten, Marco Stephan, Tobias Völzel
+
 
