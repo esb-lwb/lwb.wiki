@@ -12,7 +12,7 @@ Namespace `lwb.vis`
  
  Since `{` and `}` are reserved characters in Clojure, one has to
  use `<` and `>` as grouping characters, e.g. `P_<12>` will be
- printed as _P<sub>12</sub>.
+ printed as _P<sub>12</sub>_.
  
  `vis-pdf phi filename` generates a pdf file with the syntax tree of
  the given formula `phi`. `filename` ist just the name of the file 
