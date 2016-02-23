@@ -13,12 +13,16 @@ lwb is a playground, it's work in progress.
 
 [[More about predicate logic|pred]]
 
+### Visualizing formulae
+
+[[Visualisung formulae with tikz|vis]]
+
 ### Natural Deduction
 
 [[More about natural deduction|nd]]
 
 ### Collaborators
 
-Markus Bader, Daniel Kirsten, Marco Stephan, Tobias Völzel
+Markus Bader, Daniel Kirsten, Juan Markowich, Marco Stephan, Tobias Völzel
 
 
