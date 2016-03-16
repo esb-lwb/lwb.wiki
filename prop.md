@@ -92,7 +92,7 @@ Namespace `lwb.prop.cardinality`
 Namespace `lwb.prop.examples.coloring`
 
 A formula is constructed which expresses that a planar map can be colored by a set of colors.
-As an example, we show that 3 colorss suffice for a map of the states and territories of Australia.
+As an example, we show that 3 colors suffice for a map of the states and territories of Australia.
 
 #### Sudoku 
 
