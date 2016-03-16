@@ -19,6 +19,6 @@ Namespace `lwb.vis`
  to be generated without extension. The resulting files will have the 
  extensions `.tex` and `.pdf` respectively. 
  
- Prerequisite for `vis-pdf` is that the programs `texi2pdf' and `open`
+ Prerequisite for `vis-pdf` is that the programs `texi2pdf` and `open`
  are accessible.
 
