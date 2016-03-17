@@ -170,8 +170,9 @@ working as you expect it.
 [...]
 ```
 
-`rename-var` allows you to rename any new inserted or given variable 
-inside the proof. If a rule introduces a new variable into the proof, 
+`unify` allows you to unify any new inserted or given symbol 
+inside the proof with another symbol. If a rule introduces a 
+new symbol into the proof, 
 it will always start with a "V" followed by a number (e.g. V1, V3, V25)
 
 ```clojure
