@@ -1,7 +1,11 @@
 [[Home|Home]]
 
 [[Propositional Logic|prop]]
-* [[Predicate Logic|pred]]
-* [[Visualizing formulae|vis]]
-* [[Natural Deduction|nd]]
+* [[Binary Decicion Diagrams|bdd]]
+
+[[Predicate Logic|pred]]
+
+[[Visualizing formulae|vis]]
+
+[[Natural Deduction|nd]]
  
