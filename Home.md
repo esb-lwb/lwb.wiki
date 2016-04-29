@@ -8,10 +8,13 @@ lwb is a playground, it's work in progress.
 ### Propositional Logic
 
 [[More about propositional logic|prop]]
+[[Binary Decision Diagrams|bdd]]
+[[Examples|prop-examples]]
 
 ### Predicate Logic
 
 [[More about predicate logic|pred]]
+[[Examples|pred-examples]]
 
 ### Visualizing formulae
 
@@ -24,5 +27,4 @@ lwb is a playground, it's work in progress.
 ### Collaborators
 
 Markus Bader, Mathias Gutenbrunner, Daniel Kirsten, Jens Lehnhäuser, Juan Markowich, Marco Stephan, Tobias Völzel
-
 
