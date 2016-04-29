@@ -87,6 +87,6 @@ Namespace `lwb.prop.cardinality`
 
 ## Examples
 
-see [Examples propositional logic](prop-examples.md).
+see [Examples propositional logic](prop-examples).
 
 
