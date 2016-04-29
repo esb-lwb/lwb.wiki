@@ -76,8 +76,8 @@ A BDDFactory can be constructed by one of the following functions:
     
 `(reasonable-bddf phi)` returns a BDDFactory for the use with the given formula `phi`.
 (Actually the number of nodes in a bdd for a given formula may be 2^{cn} for some c > 0 and n the number
-of atoms in the formula. So there is no well founded relationship between the numer of the atoms and the 
-size of the internal data structures of the BDDFactory. I.e. the function is just a convenience.)
+of atoms in the formula. So there is no well founded relationship between the number of the atoms and the 
+size of the internal data structures of the BDDFactory, i.e. the function is just a convenience.)
 
 ### Representing bdds as a Cloujre data structure
 
