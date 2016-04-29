@@ -23,6 +23,6 @@ lwb is a playground, it's work in progress.
 
 ### Collaborators
 
-Markus Bader, Daniel Kirsten, Juan Markowich, Marco Stephan, Tobias Völzel
+Markus Bader, Mathias Gutenbrunner, Daniel Kirsten, Jens Lehnhäuser, Juan Markowich, Marco Stephan, Tobias Völzel
 
 
