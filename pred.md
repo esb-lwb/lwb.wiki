@@ -144,10 +144,4 @@ Ergo for the group of two elements from above we get
     
 ## Examples
 
-### Groups
-    
-Namespace `lwb.pred.examples.groups`
-    
-### Shakespeare's characters    
-    
-Namespace `lwb.pred.examples.romeo`
+see [Examples predicate logic](pred-examples).
