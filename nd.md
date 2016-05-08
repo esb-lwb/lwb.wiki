@@ -24,8 +24,8 @@ a &#x2192; b   | (impl a b)
 &#x2203;x P(x) | (exists \[x\] (P x)) 
 *i:* a         | (at i a) 
 &#x20DE;a      | (always a) 
-&#x25CB;a      | (asap a) 
-&#x20DF;a      | (sometime a) 
+&#x25CB;a      | (atnext a) 
+&#x20DF;a      | (finally a) 
 a&#x1D4E4;b    | (until a b) 
 
 You can use *true* and *false* in your formulas too
