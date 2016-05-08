@@ -55,9 +55,7 @@ The truth table of a proposition is represented as a map with the keys:
 Conjunctive normal form in lwb is defined as a formula of the form
 `(and (or ...) (or ...) (or ...) ...)` where the clauses contain
 only literals, no constants --
-or the trivially true or false formulae.
-
-I.e. in lwb when transforming formula to cnf, we reduce it to this
+or the trivially true or false formulae; i.e. when transforming formula to cnf, we reduce it to this
 standard form.
 
 ### Disjunctive normal form
