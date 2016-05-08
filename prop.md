@@ -60,6 +60,10 @@ or the trivially true or false formulae.
 I.e. in lwb when transforming formula to cnf, we reduce it to this
 standard form.
 
+### Disjunctive normal form
+
+`(dnf phi)` transforms proposition `phi` to disjunctive normal form   
+
 ### Satisfiability 
 
 Namespace `lwb.prop.sat`
