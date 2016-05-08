@@ -181,7 +181,7 @@ it will always start with a "V" followed by a number (e.g. V1, V3, V25)
 2	(or a V1)			"or-i1" (1)
 [...]
 
-=> (rename-var 'V1 'b)
+=> (unify 'V1 'b)
 ------------------------------------------
 1	a 					Premise
 2	(or a b)			"or-i1" (1)
