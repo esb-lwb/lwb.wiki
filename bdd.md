@@ -39,7 +39,7 @@ More about binary decision diagrams:
 - Donald E. Knuth: _The Art of Computer Programming Volume 4, Fascicle 1: Bitwise tricks & techniques; 
   Binary Decision Diagrams_
 
-## Our implemeantation
+## Our implementation
 
 The implementation is a rather thin wrapper around the Java library _JavaBDD_ which is a
 Java implemntation of _BuDDy_.
