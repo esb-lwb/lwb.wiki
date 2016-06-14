@@ -79,7 +79,7 @@ A BDDFactory can be constructed by one of the following functions:
 of atoms in the formula. So there is no well founded relationship between the number of the atoms and the 
 size of the internal data structures of the BDDFactory, i.e. the function is just a convenience.)
 
-### Representing bdds as a Cloujre data structure
+### Representing bdds as a Clojure data structure
 
 bdds are in Clojure represented as a vector of nodes, each node has a unique identifiying `no`,
 the symbol for the `atom` of the node, as well as the number of the
@@ -90,16 +90,15 @@ Nodes are defined by
 `(defrecord Node [no atom lo-no hi-no])`
    
 We have two special nodes for the sinks, defined as follows
-    (def ^:private false-node (Node. 0 'false 0 0))
-    (def ^:private true-node  (Node. 1 'true 1 1))
+    `(def ^:private false-node (Node. 0 'false 0 0))`
+    `(def ^:private true-node  (Node. 1 'true 1 1))`
 
 
 ### Constructing bdds
 
 `(bdd phi)` bdd initializes the JFactory with a reasonable size depending on the number of atoms in `phi`,
    generates the internal data structure for the bdd and transforms it to
-   the representation of the bdd in Clojure."
-  [phi]
+   the representation of the bdd in Clojure.
   
 The building blocks of `bdd` are
   
