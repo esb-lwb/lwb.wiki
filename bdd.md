@@ -131,12 +131,10 @@ in JavaBDD for the bdd of `phi`.
 `(vis-tikz phi)` Uses `dot2tex` to get the code of a picture environment in `tikz`.
    Result sometimes has to be reworked.
    
-`(vis-pdf phi filename :mode)` Makes a pdf file with the visualization of the bdd for `phi`.
+`(vis-pdf phi filename)` Makes a pdf file with the visualization of the bdd for `phi`.
   `filename` is the name of the file to be generated, must have no extension.
-  `mode` can be `:tikz` (default) oder `:dot`.
-  In case `:dot` the function uses the command `dot`from graphviz.
-  In case `:tikz` it uses furthermore `dot2tex` and `texi2pdf`.
-  In both cases the generated file is open by the command `open`.
+  Uses `dot2tex` and `texi2pdf`, finally the
+  the generated file is open by the command `open`.
 
 ## Examples
 

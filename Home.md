@@ -19,6 +19,10 @@ lwb is a playground, it's work in progress.
 
 [[Examples|pred-examples]]
 
+### Linear Temporal Logic
+
+[[More about ltl|ltl]]
+
 ### Visualizing formulae
 
 [[Visualisung formulae with tikz|vis]]
