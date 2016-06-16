@@ -1,6 +1,6 @@
 # Linear Temporal Logic (LTL)
 
-Namespace `lwb.prop` 
+Namespace `lwb.ltl` 
 
 ## Representation of propositions in Clojure
 
@@ -74,6 +74,5 @@ Visualisation of the Kripke structure `ks`.
 
 `vis-pdf ks filename mode` generates a pdf file of the given Kripke structure. 
 
-Namespace `lwb.ltl`
 
 
