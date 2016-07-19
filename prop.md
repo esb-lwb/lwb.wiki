@@ -71,28 +71,28 @@ standard form.
 
 ### Satisfiability 
 
-Namespace `lwb.prop.sat`
+Namespace `lwb.prop.sat`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.sat.html). 
 
 `(tseitin phi)` transforms `phi` to a proposition in cnf that is equivalent 
 to `phi` with respect to satisfiability
      
-An assignment vector is a vector of the atoms of a proposition each one
+A model is a vector of the atoms of a proposition each one
 followed by an assigned truth value, e.g., `[p true q false]`      
 
-`(sat phi)` returns an assignment vector if `phi` is satisfiable, `nil` otherwise   
-`(sat phi :all)` returns a sequence of all satisfying valuations   
+`(sat phi)` returns a model if `phi` is satisfiable, `nil` otherwise   
+`(sat phi :all)` returns a sequence of all satisfying models   
 
 `(sat? phi)` Is `phi` satisfiable?    
 `(valid? phi)` Is `phi` valid?
 
 ### Cardinality constraints 
 
-Namespace `lwb.prop.cardinality`
+Namespace `lwb.prop.cardinality`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.cardinality.html). 
 
-`(min-kof k coll)` -> a seq of clauses expressing that  at least k of the atoms in coll are true    
-`(max-kof k coll)` -> a seq of clauses expressing that  at most k of the atoms in coll are true    
-`(kof k coll)` -> a seq of clauses expressing that exactly k of the atoms in coll are true    
-`(oneof coll)` -> a seq of clauses expressing that exactly 1 atoms in coll is true
+`(min-kof k acoll)` -> a seq of clauses expressing that  at least k of the atoms in acoll are true    
+`(max-kof k acoll)` -> a seq of clauses expressing that  at most k of the atoms in acoll are true    
+`(kof k acoll)` -> a seq of clauses expressing that exactly k of the atoms in acoll are true    
+`(oneof acoll)` -> a seq of clauses expressing that exactly 1 atoms in acoll is true
 
 ## Examples
 
