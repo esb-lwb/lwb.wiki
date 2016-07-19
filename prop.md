@@ -36,9 +36,9 @@ Is `phi` a well-formed proposition?
 
 ### Evaluation of a formula
 
-`(eval-phi phi model) evaluates the formula `phi` with the given model.        
+`(eval-phi phi model)` evaluates the formula `phi` with the given model.        
 `model` must be a valuation `['atom1 true, 'atom2 false, ...]` for the
- atoms of `phi`."`
+ atoms of `phi`.
  
 ### Truth table
 
