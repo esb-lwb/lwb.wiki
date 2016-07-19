@@ -5,14 +5,14 @@ Namespace `lwb.prop`, see [API documentation](https://rawgit.com/esb-dev/lwb/mas
 ## Representation of propositions in Clojure
 
 Atomic propositions, short atoms, are represented by Clojure symbols,
-e.g., `p` or `q`.
+e.g., `P` or `Q`.
 
 The propositional constants for truth and falsity are represented
 by `true` and `false`, respectively.
 
 A proposition is an atom or a constant, or an expression composed
 of boolean operators, propositional atoms and constants in the usual
-lispy syntax, e.g., `(impl p (impl q p)`.
+lispy syntax, e.g., `(impl P (impl Q P)`.
 
 ## The operators of propositional logic
 
@@ -34,6 +34,12 @@ Is `phi` a well-formed proposition?
 `(wff? phi)` returns true or false   
 `(wff? phi :msg)` returns true or a message on the error in `phi`.   
 
+### Evaluation of a formula
+
+`(eval-phi phi model) evaluates the formula `phi` with the given model.        
+`model` must be a valuation `['atom1 true, 'atom2 false, ...]` for the
+ atoms of `phi`."`
+ 
 ### Truth table
 
 The truth table of a proposition is represented as a map with the keys:   
@@ -60,7 +66,8 @@ standard form.
 
 ### Disjunctive normal form
 
-`(dnf phi)` transforms proposition `phi` to disjunctive normal form   
+`(dnf phi)` transforms proposition `phi` to disjunctive normal form      
+`(dnf? phi)` checks whether `phi` is dnf
 
 ### Satisfiability 
 
