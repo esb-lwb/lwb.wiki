@@ -2,7 +2,7 @@
 
 Namespace `lwb.prop.bdd`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.bdd.html). 
 
-## What are binary decsion diagrams
+## What are binary decision diagrams
 
 The truth table shows the evaluation of a propositional formula for each
 possible evaluation. The same information can be depicted by an _binary decision
