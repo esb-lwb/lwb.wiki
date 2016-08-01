@@ -1,6 +1,6 @@
 # Propositional Logic
 
-Namespace `lwb.prop`
+Namespace `lwb.prop`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.html). 
 
 ## Representation of propositions in Clojure
 
