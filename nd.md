@@ -30,7 +30,6 @@ a&#x1D4E4;b    | (until a b)
 
 You can use *true* and *false* in your formulas too
 
-
 ## Interactive proving
 
 Just load the file `repl.clj` into your Clojure REPL and you're ready to 
@@ -72,10 +71,10 @@ given *rule* and the given *lines*
 2:	...
 3:	a
   ----------------------------------------
-=> (step-f "and-e1" 1)
+=> (step-f :and-e1 1)
   ----------------------------------------
 1:	(and a b)		Premise
-2:	a 				"and-e1" (1)
+2:	a 				:and-e1 (1)
   ----------------------------------------
 ```
 
@@ -91,7 +90,7 @@ given *rule* and the given *lines*
 4:	(impl a c)
   ----------------------------------------
   
-=> (step-b "impl-i" 4)
+=> (step-b :impl-i 4)
   ----------------------------------------
 1:	(impl a b)		Premise
 2:	(impl b c)		Premise
@@ -118,22 +117,22 @@ An example would be the &#x00AC; Elimination:
 3:	contradiction
   ----------------------------------------
   
-=> (step-b "not-e" 3) ; without optional parameters
+=> (step-b :not-e 3) ; without optional parameters
   ----------------------------------------
 1:	a				Premise
 2:	...
 3:	V1
 4:	(not V1)
-5:	contradiction	"not-e" (3 4)
+5:	contradiction	:not-e (3 4)
   ----------------------------------------
 => (undo) 
 [...]
-=> (stepb-b "not-e" 3 1) ; with optional parameters
+=> (stepb-b :not-e 3 1) ; with optional parameters
   ----------------------------------------
 1:	a				Premise
 2:	...
 4:	(not a)
-5:	contradiction	"not-e" (1 4)
+5:	contradiction	:not-e (1 4)
   ----------------------------------------
 ```
 
@@ -146,16 +145,16 @@ formula for matches to replace
 1:	(or a (and b c))	Premise
 [...]
 
-=> (step-f-inside "and-e1" 1)
+=> (step-f-inside :and-e1 1)
   ----------------------------------------
 1:	(or a (and b c))	Premise
-2:	(or a b)			"and-e1" (1)
+2:	(or a b)			:and-e1 (1)
 [...]
 ```
 
 `trivial` it solves any kind of trivial logic inside a given line. Works 
 very similar to "step-f-inside", but uses the theorems in 
-`trivial-theorems.clj`. So thats the place to look when something isn't 
+`trivial-theorems.clj`. So that's the place to look when something isn't 
 working as you expect it.
 
 ```clojure
@@ -178,13 +177,13 @@ it will always start with a "V" followed by a number (e.g. V1, V3, V25)
 ```clojure
 ------------------------------------------
 1	a 					Premise
-2	(or a V1)			"or-i1" (1)
+2	(or a V1)			:or-i1 (1)
 [...]
 
 => (unify 'V1 'b)
 ------------------------------------------
 1	a 					Premise
-2	(or a b)			"or-i1" (1)
+2	(or a b)			:or-i1 (1)
 [...]
 ```
 
@@ -197,14 +196,14 @@ you choose the right result for you.
   ----------------------------------------
 1:	a 							Premise
 2:	b 							Premise
-3:	{1 (and a b), 2 (and b a)}	"and-i" (1 2)
+3:	{1 (and a b), 2 (and b a)}	:and-i (1 2)
 [...]
 
 => (choose-option 3 1)
   ----------------------------------------
 1:	a 							Premise
 2:	b 							Premise
-3:	(and a b)					"and-i" (1 2)
+3:	(and a b)					:and-i (1 2)
 [...]
 ```
 
@@ -240,12 +239,11 @@ This is pretty simple. You can either edit an existing rules-file
 (e.g. `rules-temporal.clj`) or write your own. In the latter case just 
 make sure you load the file correctly with `lwb.nd.io/import-rules`.
 
-
 A rule is a simple clojure map with the following keys:
 
 key 		| what does it do?
 ------------|-----------------|
-:name     	|A name for your rule. This is used to apply your rules with functions like `step-f`. The name has to be a string.
+:id     	|An id for your rule. This is used to apply your rules with functions like `step-f`. The name has to be a keyword.
 :given		|A clojure vector with all the symbols, keywords and/or lists which are premises for your rule.
 :conclusion	|A clojure vector with all the symbols, keywords and/or lists which are the conclusion(s) of your rule.
 :forwards	|Set this to *true* if this rule should be used forwards, *false* if not*.
