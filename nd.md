@@ -4,8 +4,8 @@ Library for natural deduction written in Clojure.
 It supports propositional, predicate and temporal logic (LTL) 
 out of the box and is expandable with own deduction rules and logics. 
 
-You can use Natural Deduction right away in your Clojure REPL or 
-as a part of your project.
+Natural Deduction may be used interactive in a Clojure REPL or embedded
+as a part of a project.
 
 ## Syntax
 
@@ -28,53 +28,52 @@ a &#x2192; b   | (impl a b)
 &#x20DF;a      | (finally a) 
 a&#x1D4E4;b    | (until a b) 
 
-You can use *true* and *false* in your formulas too
-
 ## Interactive proving
 
-Just load the file `repl.clj` into your Clojure REPL and you're ready to 
-start proving hypotheses. 
-By default it will load the rules for natural deduction in the propositional and 
-predicate logic. 
-If you want to change it to temporal logic or your custom rules, 
-just replace the loaded file at the beginning of `repl.clj` with the one you desire.
+Interactive natural deduction is provided by the namspace `lwn.nd.repl`.
+
+As first step one has to load the rules (and already proved theorems) of
+a logic: `(load-logic :prop)` e.g.
+
+The three logics are:
+
+- `:prop` classical propositional logic
+- `:pred` classical predicate logic
+- `:ltl`  linear temporal logic
 
 ### Proof
 
-To start a new proof use the `(proof [premises] conclusion)` function. 
-You can insert no, one or a vector of premises but you always have to 
-provide a conclusion (exactly one). You are the presented with a visual 
-presentation of the proof:
+`(proof [premises] conclusion)` starts a new proof.
 
 ```clojure
 => (proof '(and A B) 'A)
   ----------------------------------------
-1:	(and A B)		Premise
+1:	(and A B)		:premise
 2:	...
 3:	A
   ----------------------------------------
 ```
-> You have to always quote the formulas or clojure trys to read them as 
-functions and symbols (which will fail obviously)
+> Formulas must be quoted since otherwise clojure tries to evaluate them.
 
 ### Steps
 
-You are now ready to operate on your proof. There are several functions you can call:
+In proofing a claim natural deduction in lwb checks the given proof
+steps. There are several functions for proof steps:
 
 `(step-f rule lines)` makes a forward step with the 
 given *rule* and the given *lines*
 
 ```clojure
-=> (proof '(and a b) 'a)
+=> (proof '(and A B) 'A)
   ----------------------------------------
-1:	(and a b)		Premise
+1:	(and A B)		:premise
 2:	...
-3:	a
+3:	A
   ----------------------------------------
 => (step-f :and-e1 1)
   ----------------------------------------
-1:	(and a b)		Premise
-2:	a 				:and-e1 (1)
+1:	(and A B)		:premise
+2:	A 				  :and-e1 (1)
   ----------------------------------------
 ```
 
@@ -82,184 +81,146 @@ given *rule* and the given *lines*
 given *rule* and the given *lines*
 
 ```clojure
-=> (proof '[(impl a b) (impl b c)] '(impl a c))
+=> (proof '[(impl A B) (impl B C)] '(impl A C))
   ----------------------------------------
-1:	(impl a b)		Premise
-2:	(impl b c)		Premise
+1:	(impl A B)		:premise
+2:	(impl B C)		:premise
 3:	...
-4:	(impl a c)
+4:	(impl A C)
   ----------------------------------------
   
 => (step-b :impl-i 4)
   ----------------------------------------
-1:	(impl a b)		Premise
-2:	(impl b c)		Premise
+1:	(impl A B)		:premise
+2:	(impl B C)		:premise
      -------------------------------------
-3:	| a 			Assumption
+3:	| A 			    :assumption
 4:	| ...
-5:	| c
+5:	| C
 	 -------------------------------------
-6:	(impl a c)
+6:	(impl A C)
   ----------------------------------------
 ```
+
+#### New parts of a proof
+
+At certain steps the natural deduction engines inserts new formulas or
+new elements of the universe (in the case of `:pred` or new states (in
+the case of `:ltl`. These new invented items are marked in the form `?1`
+e.g.
+
+The function `(swap old new)` is used to replace such invented items
+with the actual formula (or element or state) that's needed to advance
+the proof.
+
+An example:
+```clojure
+=> (proof '(or P (not P)))
+=> (step-b :raa 2)
+   --------------------------------------------------
+    ------------------------------------------------
+1:  | (not (or P (not P)))                  :assumption 
+2:  | ...                                    
+3:  | contradiction                          
+    ------------------------------------------------
+4: (or P (not P))                           :raa [[1 3]]
+   --------------------------------------------------
+=> (step-b :not-e 3)	 
+   --------------------------------------------------
+    ------------------------------------------------
+1:  | (not (or P (not P)))                  :assumption 
+2:  | ...                                    
+3:  | (not ?1)                               
+4:  | ...                                    
+5:  | ?1                                     
+6:  | contradiction                         :not-e [3 5]
+    ------------------------------------------------
+7: (or P (not P))                           :raa [[1 6]]
+   --------------------------------------------------
+=> (swap '?1 '(or P (not P)))	 
+   --------------------------------------------------
+    ------------------------------------------------
+1:  | (not (or P (not P)))                  :assumption 
+2:  | ...                                    
+3:  | (or P (not P))                         
+4:  | contradiction                         :not-e [1 3]
+    ------------------------------------------------
+5: (or P (not P))                           :raa [[1 4]]
+   --------------------------------------------------
+```	 
 
 #### Optional Parameters
 
-Both `step-f` and `step-b` support optional parameters. 
-If there is more than one conclusion, you can feed them parts of the 
-desired result (besides the obligatory parameters) to specify the outcome.<br/><br/>
-An example would be the &#x00AC; Elimination:
+With an optional parameter it's possible to do the example a bit
+smarter:
+
 
 ```clojure
-  ----------------------------------------
-1:	a				Premise
-2:	...
-3:	contradiction
-  ----------------------------------------
-  
-=> (step-b :not-e 3) ; without optional parameters
-  ----------------------------------------
-1:	a				Premise
-2:	...
-3:	V1
-4:	(not V1)
-5:	contradiction	:not-e (3 4)
-  ----------------------------------------
-=> (undo) 
-[...]
-=> (stepb-b :not-e 3 1) ; with optional parameters
-  ----------------------------------------
-1:	a				Premise
-2:	...
-4:	(not a)
-5:	contradiction	:not-e (1 4)
-  ----------------------------------------
+=> (proof '(or P (not P)))
+=> (step-b :raa 2)
+   --------------------------------------------------
+    ------------------------------------------------
+1:  | (not (or P (not P)))                  :assumption 
+2:  | ...                                    
+3:  | contradiction                          
+    ------------------------------------------------
+4: (or P (not P))                           :raa [[1 3]]
+   --------------------------------------------------
+=> (step-f :not-e 3 1)
+   --------------------------------------------------
+    ------------------------------------------------
+1:  | (not (or P (not P)))                  :assumption 
+2:  | ...                                    
+3:  | (or P (not P))                         
+4:  | contradiction                         :not-e [1 3]
+    ------------------------------------------------
+5: (or P (not P))                           :raa [[1 4]]
+   --------------------------------------------------
 ```
+#### More functions
 
-`step-f-inside` is a special form of "step-f". It takes a forward 
-rule with exactly one premise and one conclusion and searches inside a 
-formula for matches to replace
+`(subclaim formula)` inserts a subclaim as intermediate proof
+obligation.
 
-```clojure
-  ----------------------------------------
-1:	(or a (and b c))	Premise
-[...]
+`(load-theorem id)` loads the current proof as a theorem with the given
+id into the current theorem storage. That's useful to use subproofs.
 
-=> (step-f-inside :and-e1 1)
-  ----------------------------------------
-1:	(or a (and b c))	Premise
-2:	(or a b)			:and-e1 (1)
-[...]
-```
+`(undo)` sets the proof one proof step back.
 
-`trivial` it solves any kind of trivial logic inside a given line. Works 
-very similar to "step-f-inside", but uses the theorems in 
-`trivial-theorems.clj`. So that's the place to look when something isn't 
-working as you expect it.
+`(show)` the current proof.
 
-```clojure
-  ----------------------------------------
-1:	(or a (and b true))	Premise
-[...]
+`(show-rules)` prints the rules of the current logic.
 
-=> (trivial 1)
-  ----------------------------------------
-1:	(or a (and b true))	Premise
-2:	(or a b)			"trivial" ()
-[...]
-```
-
-`unify` allows you to unify any new inserted or given symbol 
-inside the proof with another symbol. If a rule introduces a 
-new symbol into the proof, 
-it will always start with a "V" followed by a number (e.g. V1, V3, V25)
-
-```clojure
-------------------------------------------
-1	a 					Premise
-2	(or a V1)			:or-i1 (1)
-[...]
-
-=> (unify 'V1 'b)
-------------------------------------------
-1	a 					Premise
-2	(or a b)			:or-i1 (1)
-[...]
-```
-
-`choose-option` let you decide between different results a rule offers you. 
-Sometimes a rule has different conclusions depending on the order of the 
-parameters. In this case you will be presented with a selection, which let 
-you choose the right result for you.
-
-```clojure
-  ----------------------------------------
-1:	a 							Premise
-2:	b 							Premise
-3:	{1 (and a b), 2 (and b a)}	:and-i (1 2)
-[...]
-
-=> (choose-option 3 1)
-  ----------------------------------------
-1:	a 							Premise
-2:	b 							Premise
-3:	(and a b)					:and-i (1 2)
-[...]
-```
-
-`show` is used to simply print the current state of the proof. Its good to use 
-after you did some other stuff in the REPL and don't want to scroll all the way 
-back to your proof.
-
-`undo` sets your proof one step back. You can use this until you reached the 
-initial state of your proof. But beware that there is no *redo* function.
+`(show-theorem)` prints the already proved and exported theorems 
+of the current logic.
 
 ### Export
 
 It is possible to export a solved proof, in order to use it in other proofs 
-as a theorem. To export a solved proof use `export-theorem`. 
-You have to provide a filename and a name for the theorem to the function. 
-The function will not delete the content of the given file, but instead 
-append the theorem to it. Therefore you can have multiple theorems saved in 
-a single file.
+as a theorem:
 
-To load all theorems from a certain file, use the 
-`lwb.nd.io/import-theorems` function. In both cases the 
-imported/exported theorems are instantly ready to use. Just use them like 
-normal rules but beware that theorems can only be used forwards.
+`(export filename id)` exports the current proof as a theorem with the
+given id into the given file.
 
-## Extend the project
+`(import-theorems filename)` imports the theorems in the given file into
+the current theorem storage.
 
-There are two ways to extend this project: Write your own rules for existing 
-logics or implement a new one.
+### TeX support
 
-### Write your own rules
+`(texify)` generates TeX code of the current proof
 
-This is pretty simple. You can either edit an existing rules-file 
-(e.g. `rules-temporal.clj`) or write your own. In the latter case just 
-make sure you load the file correctly with `lwb.nd.io/import-rules`.
+`(texify filename)` generates a pdf documenting the current proof.
 
-A rule is a simple clojure map with the following keys:
+## More about natural deduction
 
-key 		| what does it do?
-------------|-----------------|
-:id     	|An id for your rule. This is used to apply your rules with functions like `step-f`. The name has to be a keyword.
-:given		|A clojure vector with all the symbols, keywords and/or lists which are premises for your rule.
-:conclusion	|A clojure vector with all the symbols, keywords and/or lists which are the conclusion(s) of your rule.
-:forwards	|Set this to *true* if this rule should be used forwards, *false* if not*.
-:backwards	|Set this to *true* if this rule should be used backwards, *false* if not*.
+There are a lot of examples in the project, see in the folder
+`src/lwb/nd/examples` 
 
-\*not setting this key is equal to *false*
+A good book is _Proof and Disproof in Formal Logic_ by Richard Bornat.
+Richard Bornat and Bernard Sufrin developed the proof calculator Jape
+which in many respects is an example for natural deduction in lwb.
 
-The same way you write your own rules, you can also add or change the 
-trivial theorems which are used by the `trivial` function. 
-These have the same structure as all other rules, 
-but you can skip the *:forwards* and *:backwards* keys since they 
-only can be evaluated forwards.
+The rules for the linear temporal logic in lwb are based on the PhD
+thesis _Natural Deduction Systems for Temporal Logic_ by Davide
+Marchignoli.
 
-### Write your own logic
-
-If writing your own rules and trivial-theorems isn't enough for your logic 
-you can also edit the code. Search for the keyword **NEW LOGIC** in the comments. 
-This keyword will indicate you where you may have to change or expand the code 
-of this project.

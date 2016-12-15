@@ -5,14 +5,14 @@ Namespace `lwb.ltl`
 ## Representation of propositions in Clojure
 
 Atomic propositions, short atoms, are represented by Clojure symbols,
-e.g., `p` or `q`.
+e.g., `P` or `Q`.
 
 The propositional constants for truth and falsity are represented
-by `true` and `false`, respectively.
+by `truth` and `contradiction`, respectively.
 
 A proposition is an atom or a constant, or an expression composed
 of boolean operators, propositional atoms and constants in the usual
-lispy syntax, e.g., `(impl p (impl q p)`.
+lispy syntax, e.g., `(impl P (impl Q P)`.
 
 ## Additional operators 
 
@@ -68,11 +68,9 @@ Here are two examples
 ### Visualisation of Kripke structures
 
 Visualisation of the Kripke structure `ks`.
-`vis-dot ks mode` generates code for graphviz, mode `:dot` or `:neato`.
+`(dotify ks mode)` generates code for graphviz, mode `:dot` or `:neato`.
 
-`vis-tikz ks mode` uses `dot2tex` and generates code for `tikz`, mode `:dot` or `:neato`.
+`(tikzify ks mode)` uses `dot2tex` and generates code for `tikz`, mode `:dot` or `:neato`.
 
-`vis-pdf ks filename mode` generates a pdf file of the given Kripke structure. 
-
-
+`(texify ks filename mode)` generates a pdf file of the given Kripke structure. 
 

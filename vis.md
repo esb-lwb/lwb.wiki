@@ -8,17 +8,16 @@ Namespace `lwb.vis`
  
 ## The functions
 
-`vis phi` generates TikZ-code for the formula `phi`.
+`(texify phi)` generates TikZ-code for the formula `phi`.
  
  Since `{` and `}` are reserved characters in Clojure, one has to
  use `<` and `>` as grouping characters, e.g. `P_<12>` will be
  printed as _P<sub>12</sub>_.
  
- `vis-pdf phi filename` generates a pdf file with the syntax tree of
+ `(texify phi filename)` generates a pdf file with the syntax tree of
  the given formula `phi`. `filename` ist just the name of the file 
  to be generated without extension. The resulting files will have the 
  extensions `.tex` and `.pdf` respectively. 
  
- Prerequisite for `vis-pdf` is that the programs `texi2pdf` and `open`
- are accessible.
+ `texify` uses `texi2pdf` (hence a TeX installation) and `open`.
 

@@ -60,6 +60,7 @@ context of an initialized BDDFactory, see the documentation of JavaBDD and BuDDy
 The following macro should be used when generating a bdd with the library.
 
 ### Frame for calling JavaBDD
+
 `(with-bddf [binding & body])` where `binding` is a vector that assigns a BDDFactory to a symbol.     
 The body is evaluated in a try block, finally the BDDFactory is reset.
    
@@ -122,16 +123,18 @@ If `phi` is trivially valid, the result is true.
 
 ### Visualizing bdds
 
-`(vis-dot phi)` Visualization of the bdd for the formula `phi`.     
+`(dotify phi)` Visualization of the bdd for the formula `phi`.     
 Generates code for graphviz (dot)."
    
-`(vis-tikz phi)` Uses `dot2tex` to get the code of a picture environment in `tikz`.      
+`(texify phi)` Uses `dot2tex` to get the code of a picture environment in `tikz`.      
 Result sometimes has to be reworked.
    
-`(vis-pdf phi filename)` Makes a pdf file with the visualization of the bdd for `phi`.     
+`(texify phi filename)` Makes a pdf file with the visualization of the bdd for `phi`.     
   `filename` is the name of the file to be generated, must have no extension.
   Uses `dot2tex` and `texi2pdf`, finally the
   the generated file is open with the command `open`.
+
+`texify` needs installations of `TeX` and `graphviz`.
 
 ## Examples
 
