@@ -13,24 +13,24 @@ Formulas are represented in a clojure-like syntax.
 
 math syntax    | clojure-like syntax
 ---------------|-----------
-a &#x22A2; b   | (infer a b)
-a &#x22C0; b   | (and a b)
-a &#x22C1; b   | (or a b)
-a &#x2192; b   | (impl a b) 
-&#x00AC;a      | (not a) 
+A &#x22A2; B   | (infer A B)
+A &#x22C0; B   | (and A B)
+A &#x22C1; B   | (or A B)
+A &#x2192; B   | (impl A B) 
+&#x00AC;A      | (not A) 
 &#x22A4;       | truth
 &#x22A5;       | contradiction
 &#x2200;x P(x) | (forall \[x\] (P x))
 &#x2203;x P(x) | (exists \[x\] (P x)) 
-*i:* a         | (at i a) 
-&#x20DE;a      | (always a) 
-&#x25CB;a      | (atnext a) 
-&#x20DF;a      | (finally a) 
-a&#x1D4E4;b    | (until a b) 
+*i:* A         | (at \[i\] A) 
+&#x20DE;A      | (always A) 
+&#x25CB;A      | (atnext A) 
+&#x20DF;A      | (finally A) 
+A&#x1D4E4;B    | (until A B) 
 
 ## Interactive proving
 
-Interactive natural deduction is provided by the namspace `lwn.nd.repl`.
+Interactive natural deduction is provided by the namespace `lwn.nd.repl`.
 
 As first step one has to load the rules (and already proved theorems) of
 a logic: `(load-logic :prop)` e.g.
@@ -73,7 +73,7 @@ given *rule* and the given *lines*
 => (step-f :and-e1 1)
   ----------------------------------------
 1:	(and A B)		:premise
-2:	A 				  :and-e1 (1)
+2:	A           :and-e1 (1)
   ----------------------------------------
 ```
 
