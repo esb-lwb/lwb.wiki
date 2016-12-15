@@ -48,7 +48,7 @@ The three logics are:
 ```clojure
 => (proof '(and A B) 'A)
   ----------------------------------------
-1:	(and A B)		:premise
+1:	(and A B)      :premise
 2:	...
 3:	A
   ----------------------------------------
@@ -66,14 +66,14 @@ given *rule* and the given *lines*
 ```clojure
 => (proof '(and A B) 'A)
   ----------------------------------------
-1:	(and A B)		:premise
+1:	(and A B)      :premise
 2:	...
 3:	A
   ----------------------------------------
 => (step-f :and-e1 1)
   ----------------------------------------
-1:	(and A B)		:premise
-2:	A           :and-e1 (1)
+1:	(and A B)      :premise
+2:	A              :and-e1 (1)
   ----------------------------------------
 ```
 
@@ -83,18 +83,18 @@ given *rule* and the given *lines*
 ```clojure
 => (proof '[(impl A B) (impl B C)] '(impl A C))
   ----------------------------------------
-1:	(impl A B)		:premise
-2:	(impl B C)		:premise
+1:	(impl A B)      :premise
+2:	(impl B C)      :premise
 3:	...
 4:	(impl A C)
   ----------------------------------------
   
 => (step-b :impl-i 4)
   ----------------------------------------
-1:	(impl A B)		:premise
-2:	(impl B C)		:premise
+1:	(impl A B)      :premise
+2:	(impl B C)      :premise
      -------------------------------------
-3:	| A 			    :assumption
+3:	| A             :assumption
 4:	| ...
 5:	| C
 	 -------------------------------------
