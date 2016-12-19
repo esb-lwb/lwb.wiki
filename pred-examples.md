@@ -1,24 +1,23 @@
-# Natural deduction - propositional logic - examples
+# Predicate Logic - Examples
 
-## Rules
+## Groups
     
-Namespace `lwb.nd.examples.prop-rules`
+Namespace `lwb.pred.examples.groups`
 
-Examples for the application of rules in proof steps.
+Two definitions of the axioms of a group: the classical definition typically found
+in textbooks as well as a definition more in the spirit of categories (so to say).
 
-## Classical theorems of propositional logic
+Some examples of groups and of the evaluation of formulae in these models.
     
-Namespace `lwb.nd.examples.prop-classical`
+## Shakespeare's characters    
+    
+Namespace `lwb.pred.examples.romeo`
 
-Proofs of a lot of classical theorems e.g. De Morgan's laws. The proofs
-are exported as theorems an can be used in own proofs.
+An example from Peter Smith: _An Introduction to Formal Logic_ p. 261,
+see also (http://www.logicmatters.net/resources/pdfs/answers/Exercises27.pdf) 
 
-## Hilbert Calculus
+## Examples from Volker Halbach
 
-Namespace `lwb.nd.examples.hilbert`
+Namespace `lwb.pred.examples.halbach`
 
-Proof of all the axioms of Hilbert calculus for the propositional logic.
-
-Examples how the deduction engine of lwb can be used to give proofs in the Hilbert calculus.
-
-
+Examples from Volker Halbach: _The logic manual_ Chap. 5

@@ -31,11 +31,11 @@ lwb is a playground, it's work in progress.
 
 [[More about natural deduction|nd]]
 
-[[Examples of natural dedudction in propositional logic |nd-prop]]
+[[Examples of natural deduction in propositional logic |nd-prop]]
 
-[[Examples of natural dedudction in predicate logic |nd-pred]]
+[[Examples of natural deduction in predicate logic |nd-pred]]
 
-[[Examples of natural dedudction in linear temporal logic |nd-ltl]]
+[[Examples of natural deduction in linear temporal logic |nd-ltl]]
 
 ### Collaborators
 
