@@ -1,14 +1,11 @@
 # Linear Temporal Logic (LTL)
 
-Namespace `lwb.ltl` 
+Namespace `lwb.ltl`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.html). 
 
 ## Representation of propositions in Clojure
 
 Atomic propositions, short atoms, are represented by Clojure symbols,
 e.g., `P` or `Q`.
-
-The propositional constants for truth and falsity are represented
-by `truth` and `contradiction`, respectively.
 
 A proposition is an atom or a constant, or an expression composed
 of boolean operators, propositional atoms and constants in the usual
@@ -25,16 +22,44 @@ always | holds in every state | unary
 atnext | holds in the next state | unary
 finally | holds in some later state | unary
 until | first holds until second is true | binary
+release | second remains true until and including once first becomes true | binary
 
 ## Functions
 
 ### Well-formed formulae
 
 Is `phi` a well-formed?   
-`(wff? phi)` returns true or false   
+`(wff? phi)` returns true or false.   
 `(wff? phi :msg)` returns true or a message on the error in `phi`.   
+e.g. `(wff? '(always P))'`
+
+### Negation normal form
+
+A formula in ltl is in negation normal form, iff
+
+1. the operator `not` appears only on atomic propositions,
+2. the other propositional operators are just `and` and `or`,
+3. constants can be `true` and `false`,
+4. as temporal operators just `atnext`, `until`, and `release` can appear.
+
+Is `phi` a literal?     
+`(literal? phi)` returns true or false.     
+e.g. `(literal? '(not P))`
+
+Transformation of a formula of ltl to negation normal form      
+`(nnf phi)` returns the negation normal form of `phi`.     
+e.g. `(nff '(always (finally P))`
+
+### Visualisation of formulas
+
+Generation of tikz-code or pdf visualising the formula       
+`(texify phi)` generates tikz-code     
+`(texify phi filename)` genrates and opens pdf       
+e.g. `(texify '(always (finally P)) "infinitely-often"'`
 
 ### Kripke structures
+
+Namespace `lwb.ltl.kripke`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.kripke.html). 
 
 The nodes of a Kripke structure are represented by a pair of a keyword and a set of the
 atoms of the structure that are true at that node.
@@ -45,8 +70,36 @@ The keyword :initial indicates the starting state of the Kripke model.
 
 Composed together a Kripke structure is a map of a map of :nodes and a set of :edges
 
+Here is the specification:      
+```clojure
+(s/def ::nodes (s/map-of keyword? (s/coll-of atom? :kind set? :distinct true :into #{})))
+(s/def ::initial keyword?)
+(s/def ::edges (s/coll-of (s/tuple keyword? keyword?) :into #{}))
+```
+
+For Kripke structure we have the following constraints:
+
+1. the initial node is an element of the node set
+2. all nodes of edges are elements of the node set
+3. for each node there is at least one edge which starts at that node
+
+```clojure
+(defn kripke-ok?
+  [{:keys [nodes initial edges]}]
+  (let [nodeset   (set (keys nodes))
+        nodeset'  (set (flatten (seq edges)))
+        nodeset'' (set (map first (seq edges)))]
+    (and (contains? nodeset initial)
+         (= nodeset nodeset')
+         (= nodeset nodeset''))))
+```         
+
+The final specification of a Kripke structure, i.e. a model in the linear temporal logic.     
+`(s/def ::model (s/and kripke-ok? (s/keys :req-un [::nodes ::initial ::edges])))``
+
 Here are two examples
 
+```clojure
     (def ks1 {:nodes {:s_0 '#{P Q}
                       :s_1 '#{P Q}
                       :s_2 '#{P}}
@@ -64,10 +117,12 @@ Here are two examples
                        [:s_0 :s_2]
                        [:s_1 :s_1]
                        [:s_2 :s_2]}})
+```                       
  
 ### Visualisation of Kripke structures
 
-Visualisation of the Kripke structure `ks`.
+Visualisation of the Kripke structure `ks`.      
+
 `(dotify ks mode)` generates code for graphviz, mode `:dot` or `:neato`.
 
 `(tikzify ks mode)` uses `dot2tex` and generates code for `tikz`, mode `:dot` or `:neato`.

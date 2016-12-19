@@ -1,6 +1,6 @@
 # Predicate Logic
 
-Namespace `lwb.prep` 
+Namespace `lwb.pred`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.pred.html). 
 
 We are using equality as a primitive logical symbol `=` i.e. our
 logic is _predicate logic with equality_
