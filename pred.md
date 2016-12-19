@@ -5,7 +5,7 @@ Namespace `lwb.pred`, see [API documentation](https://rawgit.com/esb-dev/lwb/mas
 We are using equality as a primitive logical symbol `=` i.e. our
 logic is _predicate logic with equality_
   
-## Representation of formulae in Clojure
+## Representation of formulas in Clojure
 
 There is not _the_ language of predicate logic, since the syntax
 depends on the definition of predicate symbols, function symbols and 
@@ -115,9 +115,9 @@ Example for the relations between Shakespeare's characters:
 see `lwb.pred.examples.romeo`
 
 
-## Functions for formulae
+## Functions for formulas
   
-### Well-formed formulae
+### Well-formed formulas
   
 Is `phi` a well-formed formulae with respect to the signature `sig`?   
 `(wff? phi sig)` returns true or false   

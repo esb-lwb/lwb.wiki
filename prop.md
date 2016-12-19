@@ -33,12 +33,14 @@ ite | if-then-else | ternary
 Is `phi` a well-formed proposition?   
 `(wff? phi)` returns true or false   
 `(wff? phi :msg)` returns true or a message on the error in `phi`.   
+e.g. `(wff? '(and A (or B C D))`
 
 ### Evaluation of a formula
 
 `(eval-phi phi model)` evaluates the formula `phi` with the given model.        
 `model` must be a valuation `['atom1 true, 'atom2 false, ...]` for the
- atoms of `phi`.
+ atoms of `phi`.     
+ `(eval-phi '(and P Q) '[P true, Q false]`
  
 ### Truth table
 
@@ -51,10 +53,15 @@ The truth table of a proposition is represented as a map with the keys:
 `(truth-table phi)` returns the truth table of proposition `phi` (with <= 10 atoms)   
 `(truth-table phi :true-only)` gives only the rows that evaluate to true   
 `(truth-table phi :false-only)` gives only the rows that evaluate to false   
-`(print-truth-table tt)` prints truth table `tt`  
+`(print-truth-table tt)` prints truth table `tt`      
+
+Printing the truth table in pretty layout:     
+`(ptt phi)` Pretty prints the truth table for `phi`.     
+e.g. `(ptt '(and P Q))`
 
 ### Conjunctive normal form
 
+Transformation to conjunctive normal form   
 `(cnf phi)` transforms proposition `phi` to conjunctive normal form   
 `(cnf? phi)` checks whether `phi` is cnf
 
@@ -74,7 +81,7 @@ standard form.
 Namespace `lwb.prop.sat`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.sat.html). 
 
 `(tseitin phi)` transforms `phi` to a proposition in cnf that is equivalent 
-to `phi` with respect to satisfiability
+to `phi` with respect to satisfiability.
      
 A model is a vector of the atoms of a proposition each one
 followed by an assigned truth value, e.g., `[p true q false]`      

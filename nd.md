@@ -212,10 +212,10 @@ the current theorem storage.
 
 `(texify filename)` generates a pdf documenting the current proof.
 
-## More about natural deduction
+## Examples
 
-There are a lot of examples in the project, see in the folder
-`src/lwb/nd/examples` 
+- Proofs of classical theorems of the propositional logic: see 
+## More about natural deduction
 
 A good book is _Proof and Disproof in Formal Logic_ by Richard Bornat.
 Richard Bornat and Bernard Sufrin developed the proof calculator Jape

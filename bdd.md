@@ -115,7 +115,7 @@ Must be called within the context of a BDD Factory.
 `(sat phi)` gives a model for `phi` if the formula is satisfiable, nil if not.     
 If `phi` is trivially valid, the result is true.
    
-`(sat phi :all)` returns a sequence of all models of `phi`."
+`(sat phi :all)` returns a sequence of all models of `phi`.
 
 `(sat? phi)` Is `phi` satisfiable?
 
