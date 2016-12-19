@@ -7,6 +7,8 @@
 [[Predicate Logic|pred]]
 * [[Examples|pred-examples]]
 
+[[Linear Temporal Logic|ltl]]
+
 [[Visualizing formulae|vis]]
 
 [[Natural Deduction|nd]]
