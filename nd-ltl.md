@@ -14,8 +14,8 @@ Proofs of a lot of classical theorems. The proofs
 are exported as theorems and can be used in own proofs.
 
 All theorems in Chap. 2.2 "Temporal Logical Laws" in the book 
-of Fred Kröger ans Stephan Merz: _Temporal Logic and State Systems_ are proved,
-as well as all the axioms for the Hilbert calculus for ltl aas given in
+of Fred Kröger and Stephan Merz: _Temporal Logic and State Systems_ are proved,
+as well as all the axioms for the Hilbert calculus for ltl as given in
 Mordechai Ben-Ari: _Mathematical Logic for Computer Science - Third Edition_, Chap. 14.
 
 

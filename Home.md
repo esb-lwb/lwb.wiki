@@ -5,7 +5,7 @@ predicate logic. It is written in Clojure.
 
 lwb is a playground, it's work in progress.
 
-### Propositional Logic
+## Propositional Logic
 
 [[More about propositional logic|prop]]
 
@@ -13,21 +13,21 @@ lwb is a playground, it's work in progress.
 
 [[Examples|prop-examples]]
 
-### Predicate Logic
+## Predicate Logic
 
 [[More about predicate logic|pred]]
 
 [[Examples|pred-examples]]
 
-### Linear Temporal Logic
+## Linear Temporal Logic
 
 [[More about ltl|ltl]]
 
-### Visualizing formulas
+## Visualizing formulas
 
 [[Visualisung formulas with tikz|vis]]
 
-### Natural Deduction
+## Natural Deduction
 
 [[More about natural deduction|nd]]
 
