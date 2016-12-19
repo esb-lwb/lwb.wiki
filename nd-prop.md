@@ -11,7 +11,7 @@ Examples for the application of rules in proof steps.
 Namespace `lwb.nd.examples.prop-classical`
 
 Proofs of a lot of classical theorems e.g. De Morgan's laws. The proofs
-are exported as theorems an can be used in own proofs.
+are exported as theorems and can be used in own proofs.
 
 ## Hilbert Calculus
 

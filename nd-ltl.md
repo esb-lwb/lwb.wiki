@@ -11,7 +11,7 @@ Examples for the application of rules in proof steps.
 Namespace `lwb.nd.examples.ltl-classical`
 
 Proofs of a lot of classical theorems. The proofs
-are exported as theorems an can be used in own proofs.
+are exported as theorems and can be used in own proofs.
 
 All theorems in Chap. 2.2 "Temporal Logical Laws" in the book 
 of Fred Kröger ans Stephan Merz: _Temporal Logic and State Systems_ are proved,
