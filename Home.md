@@ -40,7 +40,7 @@ lwb is a playground, it's work in progress.
 ### License
 
 The use and distribution terms for this software are covered by the Eclipse Public License 1.0, 
-which can be found in the file epl-v10.html at the root of this distribution. 
+(https://opensource.org/licenses/eclipse-1.0.php).
 By using this software in any fashion, you are agreeing to be bound by the terms of this license.
 You must not remove this notice, or any other, from this software.
 
