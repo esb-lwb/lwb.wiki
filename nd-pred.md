@@ -10,7 +10,7 @@ Examples for the application of rules in proof steps.
     
 Namespace `lwb.nd.examples.prop-classical`
 
-Proofs of a lot of classical theoremss. The proofs
+Proofs of a lot of classical theorems. The proofs
 are exported as theorems an can be used in own proofs.
 
 ## Examples from Richard Bornat
