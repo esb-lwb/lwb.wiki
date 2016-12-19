@@ -30,7 +30,8 @@ A&#x1D4E4;B    | (until A B)
 
 ## Interactive proving
 
-Interactive natural deduction is provided by the namespace `lwn.nd.repl`.
+Interactive natural deduction is provided by the namespace `lwn.nd.repl`,
+see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.nd.repl.html). 
 
 As first step one has to load the rules (and already proved theorems) of
 a logic: `(load-logic :prop)` e.g.
