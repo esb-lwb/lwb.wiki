@@ -23,13 +23,19 @@ lwb is a playground, it's work in progress.
 
 [[More about ltl|ltl]]
 
-### Visualizing formulae
+### Visualizing formulas
 
-[[Visualisung formulae with tikz|vis]]
+[[Visualisung formulas with tikz|vis]]
 
 ### Natural Deduction
 
 [[More about natural deduction|nd]]
+
+[[Examples of natural dedudction in propositional logic |nd-prop]]
+
+[[Examples of natural dedudction in predicate logic |nd-pred]]
+
+[[Examples of natural dedudction in linear temporal logic |nd-ltl]]
 
 ### Collaborators
 

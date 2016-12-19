@@ -9,7 +9,10 @@
 
 [[Linear Temporal Logic|ltl]]
 
-[[Visualizing formulae|vis]]
+[[Visualizing formulas|vis]]
 
 [[Natural Deduction|nd]]
+* [[Examples Propositional Logic|nd-prop]]
+* [[Examples Predicate Logic|nd-pred]]
+* [[Examples LTL|nd-ltl]]
  
