@@ -50,6 +50,9 @@ Transformation of a formula of ltl to negation normal form
 `(nnf phi)` returns the negation normal form of `phi`.     
 e.g. `(nff '(always (finally P))`
 
+Is `phi` in negation normal form?      
+`(nnf? phi)` returns true or false.
+
 ### Visualisation of formulas
 
 Generation of tikz-code or pdf visualising the formula       
