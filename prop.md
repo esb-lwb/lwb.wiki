@@ -18,13 +18,13 @@ lispy syntax, e.g., `(impl P (impl Q P)`.
 
 operator | description | arity
 -------- | ----------- | -----
-not | negation | unary
-and | conjunction | n-ary
-or | disjunction | n-ary
-impl | implication | binary
-equiv | equivalence | binary
-xor | exclusive or | binary
-ite | if-then-else | ternary
+`not`    | negation    | unary
+`and`    | conjunction | n-ary
+`or`     | disjunction | n-ary
+`impl`   | implication | binary
+`equiv`  | equivalence | binary
+`xor`    | exclusive or | binary
+`ite`    | if-then-else | ternary
 
 ## Functions for propositions
 
