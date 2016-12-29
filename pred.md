@@ -49,13 +49,13 @@ Variables are represented as symbols which does not occur in the signature.
 
 operator | description | arity
 -------- | ----------- | -----
-not | negation | unary
-and | conjunction | n-ary
-or | disjunction | n-ary
-impl | implication | binary
-equiv | equivalence | binary
-xor | exclusive or | binary
-ite | if-then-else | ternary
+`not`    | negation    | unary
+`and`    | conjunction | n-ary
+`or`     | disjunction | n-ary
+`impl`   | implication | binary
+`equiv`  | equivalence | binary
+`xor`    | exclusive or | binary
+`ite`    | if-then-else | ternary
 
 ### Equality
 
