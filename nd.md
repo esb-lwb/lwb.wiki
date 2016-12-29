@@ -25,7 +25,7 @@ A &#x2192; B   | (impl A B)
 *i:* A         | (at \[i\] A) 
 &#x20DE;A      | (always A) 
 &#x25CB;A      | (atnext A) 
-&#x20DF;A      | (finally A) 
+&#x25A1;A      | (finally A) 
 A&#x1D4E4;B    | (until A B) 
 
 ## Interactive proving
