@@ -64,6 +64,7 @@ e.g. `(ptt '(and P Q))`
 Transformation to conjunctive normal form   
 `(cnf phi)` transforms proposition `phi` to conjunctive normal form   
 `(cnf? phi)` checks whether `phi` is cnf
+`(cnf? phi msg)` checks whether `phi` is cnf, gives msg if not
 
 Conjunctive normal form in lwb is defined as a formula of the form
 `(and (or ...) (or ...) (or ...) ...)` where the clauses contain
@@ -75,6 +76,7 @@ standard form.
 
 `(dnf phi)` transforms proposition `phi` to disjunctive normal form      
 `(dnf? phi)` checks whether `phi` is dnf
+`(dnf? phi msg)` checks whether `phi` is dnf, gives msg if not
 
 ### Satisfiability 
 
