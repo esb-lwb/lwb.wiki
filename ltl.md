@@ -51,8 +51,8 @@ Transformation of a formula of ltl to negation normal form
 e.g. `(nff '(always (finally P))`
 
 Is `phi` in negation normal form?      
-`(nnf? phi)` checks whether `phi` is nnf.
-`(nnf? phi msg)` checks whether `phi` is nnf, gives msg if not
+`(nnf? phi)` checks whether `phi` is nnf.     
+`(nnf? phi :msg)` checks whether `phi` is nnf, gives msg if not
 
 ### Visualisation of formulas
 
