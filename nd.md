@@ -20,9 +20,9 @@ A &#x2192; B   | `(impl A B)`
 &#x00AC;A      | `(not A)` 
 &#x22A4;       | `truth`
 &#x22A5;       | `contradiction`
-&#x2200;x P(x) | `(forall \[x\] (P x))`
-&#x2203;x P(x) | `(exists \[x\] (P x))` 
-*i:* A         | `(at \[i\] A)` 
+&#x2200;x P(x) | `(forall [x] (P x))`
+&#x2203;x P(x) | `(exists [x] (P x))` 
+*i:* A         | `(at [i] A)` 
 &#x25A1;A      | `(always A)` 
 &#x25CB;A      | `(atnext A)` 
 &#x2662;A      | `(finally A)` 
