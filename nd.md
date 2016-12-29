@@ -23,9 +23,9 @@ A &#x2192; B   | (impl A B)
 &#x2200;x P(x) | (forall \[x\] (P x))
 &#x2203;x P(x) | (exists \[x\] (P x)) 
 *i:* A         | (at \[i\] A) 
-&#x20DE;A      | (always A) 
+&#x25A1;A      | (always A) 
 &#x25CB;A      | (atnext A) 
-&#x25A1;A      | (finally A) 
+&#x25C7;A      | (finally A) 
 A&#x1D4E4;B    | (until A B) 
 
 ## Interactive proving
