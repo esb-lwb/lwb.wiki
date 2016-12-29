@@ -57,11 +57,11 @@ operator | description | arity
 `xor`    | exclusive or | binary
 `ite`    | if-then-else | ternary
 
-### Equality
+#### Equality
 
 We have a distinguished predicate symbol `=` of arity 2
 
-### Quantors
+#### Quantors
 
 `forall` is the universal quantor, it is written in the form i.e.     
 `(forall [x y] (and (P x) (Q y)))` with unary predicates `P`and `Q`.
