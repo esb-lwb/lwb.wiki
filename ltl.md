@@ -135,8 +135,7 @@ Visualisation of the Kripke structure `ks`.
 
 ### Büchi automaton and satisfiability of LTL formulas
 
-Namespaces `lwb.ltl.buechi`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.buechi.html) 
-
+Namespaces `lwb.ltl.buechi`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.buechi.html) and
 `lwb.ltl.sat`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.sat.html). 
 
 Checking the satisfiability of LTL formulas and finding a model i.e. a Kripke structure is done in two steps:
