@@ -133,3 +133,35 @@ Visualisation of the Kripke structure `ks`.
 
 `(texify ks filename mode)` generates a pdf file of the given Kripke structure. 
 
+### Büchi automaton and satisfiability of LTL formulas
+
+Namespaces `lwb.ltl.buechi`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.buechi.html). 
+`lwb.ltl.sat`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.sat.html). 
+
+Checking the satisfiability of LTL formulas and finding a model i.e. a Kripke structure is done in two steps:
+
+1. A Büchi automaton for the formaula is generated. For this step lwb uses the library `ltl2buchi`, which has been
+   developed by Dimitra Giannakopoulou and Flavio Lerda, see 
+   [Website of Dimitra Giannakoploulou at NASA Ames](https://ti.arc.nasa.gov/profile/dimitra/).
+2. Form the Büchi automaton (if not empty), we construct a Kripke structure as a model for the formula.   
+
+In namespace `lwb.ltl.buechi`:
+
+`(fml phi)` transforms a formula of LTL in our lispy notation into an Formula object of `ltl2buchi`.
+
+`(translate phi)` uses `ltl2buchi` for the translation of `phi` into a Büchi automaton, instantiated as a Graph object 
+ of `ltl2buchi`.
+
+`(ba phi)` generated a Büchi automaton represented as a Clojure data structure from `phi`.
+
+In namespace `lwb.ltl.sat`:
+
+`(ba->ks ba)` transforms a Büchi automaton into a Kripke structure.
+
+`(sat phi)` gives a model i.e. a Kripke structure for the LTL formula `phi` if the formula is staisfiable, returns 
+nil otherwise.
+
+`(sat? phi)` Is `phi` satisfiable?
+
+`(valid? phi)` Is `phi` valid?
+
