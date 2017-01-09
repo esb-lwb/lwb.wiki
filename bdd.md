@@ -8,7 +8,7 @@ The truth table shows the evaluation of a propositional formula for each
 possible evaluation. The same information can be depicted by an _binary decision
 tree_.  Given e.g. the formula `(and (or x_1 x_2) (or x_1 x_3) (or x_2 x_3))` 
 the diagram below shows the results from all possible evaluations. Each rounded
-node corresponds to an atom in the formula. A dotted edge denote the choice of
+node corresponds to an atom in the formula. A dotted edge denotes the choice of
 value `false` for the atom for the parent of the edge and a solid edge the
 value `true`.
 

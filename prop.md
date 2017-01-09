@@ -30,7 +30,7 @@ operator | description | arity
 
 ### Well-formed propositions
 
-Is `phi` a well-formed proposition?   
+Is `phi` a well-formed formula?   
 `(wff? phi)` returns true or false   
 `(wff? phi :msg)` returns true or a message on the error in `phi`.   
 e.g. `(wff? '(and A (or B C D))`
@@ -69,7 +69,7 @@ Transformation to conjunctive normal form
 Conjunctive normal form in lwb is defined as a formula of the form
 `(and (or ...) (or ...) (or ...) ...)` where the clauses contain
 only literals, no constants --
-or the trivially true or false formulae; i.e. when transforming formula to cnf, we reduce it to this
+or the trivially true or false formulas; i.e. when transforming formula to cnf, we reduce it to this
 standard form.
 
 ### Disjunctive normal form
