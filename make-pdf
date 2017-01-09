@@ -1,0 +1,7 @@
+#!/bin/bash
+# ----------------------------------------------------------------------------
+# Copyright (c) 2017 by Burkhardt Renz. All rights reserved.
+# Bash script md -> pdf
+# ----------------------------------------------------------------------------
+
+pandoc *.md --latex-engine=xelatex -V mainfont:'Latin Modern Sans' -o lwb.pdf
