@@ -67,6 +67,7 @@ Namespace `lwb.ltl.kripke`, see [API documentation](https://rawgit.com/esb-dev/l
 
 The nodes of a Kripke structure are represented by a pair of a keyword and a set of the
 atoms of the structure that are true at that node.
+By convention the keywords have the form `:s_n` with a numbering `n` beginning at 1.
 
 The edges of a Kripke structure are vectors of the keywords of the nodes that are
 connected by that edge.
@@ -104,23 +105,23 @@ The final specification of a Kripke structure, i.e. a model in the linear tempor
 Here are two examples
 
 ```clojure
-    (def ks1 {:nodes {:s_0 '#{P Q}
-                      :s_1 '#{P Q}
-                      :s_2 '#{P}}
-              :initial :s_0
-              :edges #{[:s_0 :s_1]
-                       [:s_1 :s_0]
-                       [:s_1 :s_2]
-                       [:s_2 :s_2]}})
+    (def ks1 {:nodes {:s_1 '#{P Q}
+                      :s_2 '#{P Q}
+                      :s_3 '#{P}}
+              :initial :s_1
+              :edges #{[:s_1 :s_2]
+                       [:s_2 :s_1]
+                       [:s_2 :s_3]
+                       [:s_3 :s_3]}})
 
-    (def ks2 {:nodes {:s_0 '#{}
-                      :s_1 '#{P}
-                      :s_2 '#{}}
-              :initial :s_0
-              :edges #{[:s_0 :s_1]
-                       [:s_0 :s_2]
-                       [:s_1 :s_1]
-                       [:s_2 :s_2]}})
+    (def ks2 {:nodes {:s_1 '#{}
+                      :s_2 '#{P}
+                      :s_3 '#{}}
+              :initial :s_1
+              :edges #{[:s_1 :s_2]
+                       [:s_1 :s_3]
+                       [:s_2 :s_2]
+                       [:s_3 :s_3]}})
 ```                       
  
 ### Visualisation of Kripke structures
