@@ -121,16 +121,16 @@ If `phi` is trivially valid, the result is true.
 
 `(valid? phi)` Is `phi` valid?
 
-### Visualizing bdds
+### Visualising bdds
 
-`(dotify phi)` Visualization of the bdd for the formula `phi`.     
-Generates code for graphviz (dot)."
+`(dotify phi)` Visualisation of the bdd for the formula `phi`.     
+Generates code for graphviz (dot).
    
 `(texify phi)` Uses `dot2tex` to get the code of a picture environment in `tikz`.      
 Result sometimes has to be reworked.
    
 `(texify phi filename)` Makes a pdf file with the visualization of the bdd for `phi`.     
-  `filename` is the name of the file to be generated, must have no extension.
+  `filename` is the name of the file to be generated, must not have any extension.
   Uses `dot2tex` and `texi2pdf`, finally the
   the generated file is open with the command `open`.
 

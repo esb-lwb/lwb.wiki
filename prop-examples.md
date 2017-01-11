@@ -34,7 +34,7 @@ The arrows are represented by numbers which show directions. The numbering start
 top right in clockwise direction. All other fields contain the symbol `u` for the 
 unknown value or a dot ".".
 
-The solution is then held in the `: field` key. Instead of the dots there are now 
+The solution is then held in the `:field` key. Instead of the dots there are now 
 plus "+" and minus "-". These indicate that there must be a hole or no hole.
 
 How to solve a puzzle:

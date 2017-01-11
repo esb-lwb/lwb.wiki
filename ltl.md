@@ -26,9 +26,9 @@ release | second remains true until and including once first becomes true | bina
 
 ## Functions
 
-### Well-formed formulae
+### Well-formed formulas
 
-Is `phi` a well-formed?   
+Is `phi` a well-formed formula?   
 `(wff? phi)` returns true or false.   
 `(wff? phi :msg)` returns true or a message on the error in `phi`.   
 e.g. `(wff? '(always P))'`
@@ -58,7 +58,7 @@ Is `phi` in negation normal form?
 
 Generation of tikz-code or pdf visualising the formula       
 `(texify phi)` generates tikz-code     
-`(texify phi filename)` genrates and opens pdf       
+`(texify phi filename)` generates and opens pdf       
 e.g. `(texify '(always (finally P)) "infinitely-often"'`
 
 ### Kripke structures
@@ -99,7 +99,7 @@ For Kripke structure we have the following constraints:
 ```         
 
 The final specification of a Kripke structure, i.e. a model in the linear temporal logic.     
-`(s/def ::model (s/and kripke-ok? (s/keys :req-un [::nodes ::initial ::edges])))``
+`(s/def ::model (s/and kripke-ok? (s/keys :req-un [::nodes ::initial ::edges])))`
 
 Here are two examples
 
@@ -140,7 +140,7 @@ Namespaces `lwb.ltl.buechi`, see [API documentation](https://rawgit.com/esb-dev/
 
 Checking the satisfiability of LTL formulas and finding a model i.e. a Kripke structure is done in two steps:
 
-1. A Büchi automaton for the formaula is generated. For this step lwb uses the library `ltl2buchi`, which has been
+1. A Büchi automaton for the formula is generated. For this step lwb uses the library `ltl2buchi`, which has been
    developed by Dimitra Giannakopoulou and Flavio Lerda, see 
    [Website of Dimitra Giannakoploulou at NASA Ames](https://ti.arc.nasa.gov/profile/dimitra/).
 2. Form the Büchi automaton (if not empty), we construct a Kripke structure as a model for the formula.   
@@ -152,7 +152,7 @@ In namespace `lwb.ltl.buechi`:
 `(translate phi)` uses `ltl2buchi` for the translation of `phi` into a Büchi automaton, instantiated as a Graph object 
  of `ltl2buchi`.
 
-`(ba phi)` generated a Büchi automaton represented as a Clojure data structure from `phi`.
+`(ba phi)` generates a Büchi automaton represented as a Clojure data structure from `phi`.
 
 In namespace `lwb.ltl.sat`:
 

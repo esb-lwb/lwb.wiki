@@ -129,7 +129,7 @@ Is `phi` a well-formed formulae with respect to the signature `sig`?
 
 ### Evaluation of a formula with respect to a model
 
-`(eval-phi phi models)` evaluates the formula `phi` in the given "world" `model`.
+`(eval-phi phi model)` evaluates the formula `phi` in the given "world" `model`.
 
 Example:
 

@@ -1,4 +1,4 @@
-# Visualizing formulae
+# Visualising formulae
 
 Namespace `lwb.vis`
 
@@ -15,7 +15,7 @@ Namespace `lwb.vis`
  printed as _P<sub>12</sub>_.
  
  `(texify phi filename)` generates a pdf file with the syntax tree of
- the given formula `phi`. `filename` ist just the name of the file 
+ the given formula `phi`. `filename` is just the name of the file 
  to be generated without extension. The resulting files will have the 
  extensions `.tex` and `.pdf` respectively. 
  
