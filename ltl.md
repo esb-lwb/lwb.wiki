@@ -65,18 +65,23 @@ e.g. `(texify '(always (finally P)) "infinitely-often"'`
 
 Namespace `lwb.ltl.kripke`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.kripke.html). 
 
-The nodes of a Kripke structure are represented by a pair of a keyword and a set of the
-atoms of the structure that are true at that node.
-By convention the keywords have the form `:s_n` with a numbering `n` beginning at 1.
+A Kripke structure is a map with the following keys:
 
-The edges of a Kripke structure are vectors of the keywords of the nodes that are
-connected by that edge.
+The set of atomic propositions defining the "worlds" in the states is given
+with the keyword `:atoms`.
+
+The nodes of a Kripke structure are represented by pairs of a keyword and a set of the
+atoms of the structure that are true at that node, associated with the keyword
+`:nodes`.
+
+The edges of a Kripke structure is a set of vectors of the keywords of the nodes that are
+connected by that edge, associated with the keyword `:edges`.
+
 The keyword :initial indicates the starting state of the Kripke model.
-
-Composed together a Kripke structure is a map of a map of :nodes and a set of :edges
 
 Here is the specification:      
 ```clojure
+(s/def ::atoms (s/coll-of atom? :kind set? :distinct true :into #{}))
 (s/def ::nodes (s/map-of keyword? (s/coll-of atom? :kind set? :distinct true :into #{})))
 (s/def ::initial keyword?)
 (s/def ::edges (s/coll-of (s/tuple keyword? keyword?) :into #{}))
@@ -84,19 +89,22 @@ Here is the specification:
 
 For Kripke structure we have the following constraints:
 
-1. the initial node is an element of the node set
-2. all nodes of edges are elements of the node set
-3. for each node there is at least one edge which starts at that node
+1. the initial node is an element of the node set,
+2. all nodes of edges are elements of the node set,
+3. for each node there is at least one edge which starts at that node,nd
+4. the set of true atoms of a node is a subset of `:atoms`
 
 ```clojure
 (defn kripke-ok?
-  [{:keys [nodes initial edges]}]
+  [{:keys [atoms nodes initial edges]}]
   (let [nodeset   (set (keys nodes))
         nodeset'  (set (flatten (seq edges)))
-        nodeset'' (set (map first (seq edges)))]
+        nodeset'' (set (map first (seq edges)))
+        atomset   (reduce set/union (vals nodes))]
     (and (contains? nodeset initial)
          (= nodeset nodeset')
-         (= nodeset nodeset''))))
+         (= nodeset nodeset'')
+         (set/subset? atomset atoms))))
 ```         
 
 The final specification of a Kripke structure, i.e. a model in the linear temporal logic.     
@@ -105,23 +113,25 @@ The final specification of a Kripke structure, i.e. a model in the linear tempor
 Here are two examples
 
 ```clojure
-    (def ks1 {:nodes {:s_1 '#{P Q}
-                      :s_2 '#{P Q}
-                      :s_3 '#{P}}
-              :initial :s_1
-              :edges #{[:s_1 :s_2]
-                       [:s_2 :s_1]
-                       [:s_2 :s_3]
-                       [:s_3 :s_3]}})
+(def ks1 {:atoms   '#{P Q}
+          :nodes   {:s_1 '#{P Q}
+                    :s_2 '#{P Q}
+                    :s_3 '#{P}}
+          :initial :s_1
+          :edges   #{[:s_1 :s_2]
+                     [:s_2 :s_1]
+                     [:s_2 :s_3]
+                     [:s_3 :s_3]}})
 
-    (def ks2 {:nodes {:s_1 '#{}
-                      :s_2 '#{P}
-                      :s_3 '#{}}
-              :initial :s_1
-              :edges #{[:s_1 :s_2]
-                       [:s_1 :s_3]
-                       [:s_2 :s_2]
-                       [:s_3 :s_3]}})
+(def ks2 {:atoms   '#{P}
+          :nodes   {:s_1 '#{}
+                    :s_2 '#{P}
+                    :s_3 '#{}}
+          :initial :s_1
+          :edges   #{[:s_1 :s_2]
+                     [:s_1 :s_3]
+                     [:s_2 :s_2]
+                     [:s_3 :s_3]}})
 ```                       
  
 ### Visualisation of Kripke structures
@@ -155,6 +165,22 @@ In namespace `lwb.ltl.buechi`:
 
 `(ba phi)` generates a Büchi automaton represented as a Clojure data structure from `phi`.
 
+#### Functions to analyze Büchi automaton
+
+`(id->node ba id)` returns the node of the automaton with the given `id`.
+
+`(accepting? ba id)` checks whether the node with the given `id` is an accepting node.
+
+`(init-id ba)` gives the initial node of the automaton `ba`.
+
+`(ids->edge ba from to)` returns the edge of the automaton from the node with the id `from` to
+the node with the id `to`.
+
+`(loop? ba id)` checks whether the node with `id` has a loop, i.e. an edge from `id` to `id`.
+
+`(path ba)` returns a sequence of the paths beginning at the initial node and leading into
+a cycle that has an accepting node.
+
 In namespace `lwb.ltl.sat`:
 
 `(ba->ks ba)` transforms a Büchi automaton into a Kripke structure.
@@ -166,3 +192,11 @@ nil otherwise.
 
 `(valid? phi)` Is `phi` valid?
 
+### Constructing a Büchi automaton from a given Kripke structure
+
+In namespace `lwb.ltl.buechi`:
+
+`(ks->ba ka)` given the Kripke structure `ks` we construct a corresponding Büchi automaton `ba`.
+
+`(ba->Graph)` from a Büchi automaton as a Clojure data structure an 
+corresponding object of type Graph of LTL2Buchi is build.
