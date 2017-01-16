@@ -198,5 +198,5 @@ In namespace `lwb.ltl.buechi`:
 
 `(ks->ba ka)` given the Kripke structure `ks` we construct a corresponding Büchi automaton `ba`.
 
-`(ba->Graph)` from a Büchi automaton as a Clojure data structure an 
+`(ba->Graph)` from a Büchi automaton as a Clojure data structure a 
 corresponding object of type Graph of LTL2Buchi is build.
