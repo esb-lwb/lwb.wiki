@@ -210,6 +210,8 @@ In namespace `lwb.ltl.sat`:
 
 `(ba->ks ba)` transforms a Büchi automaton into a Kripke structure.
 
+## Functions checking satisfiability and validity of LTL formulas
+
 `(sat phi)` gives a model i.e. a Kripke structure for the LTL formula `phi` if the formula is staisfiable, returns 
 nil otherwise.
 
