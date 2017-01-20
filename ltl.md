@@ -144,6 +144,31 @@ Visualisation of the Kripke structure `ks`.
 
 `(texify ks filename mode)` generates a pdf file of the given Kripke structure. 
 
+### Evaluation of a LTL formula in a Kripke structure, aka model checking
+
+The steps for checking if the Kripke structure `ks` fulfills the formula `phi` are:
+
+1. Construct a Büchi automaton corresponding to the given Kripke structure `ks`.
+2. Take the neagation `(not phi)` of the formula and translate it to a Büchi automaton.
+3. Build the synchronized product of the two automaton. A successful run
+   in the product correspond to the initial runs of `ks`  satisfying `(not phi)`.
+   Thus: if the product is empty, `phi` is true in `ks` otherwise the product
+   automaton gives a counterexample.
+   
+The function for step 1 is defined in namespace `lwb.ltl.buechi`:      
+
+`(ks->ba ka)` given the Kripke structure `ks` we construct a corresponding Büchi automaton `ba`.
+
+For step2 we use the library LTL2 Buchi, see the follwong section
+
+Step 3 is part of the function `eval-phi` defined in namespace `lwb.ltl.eval`:
+
+`(eval-phi ks phi)` checks whether the LTL formula `phi` is true in the Kripke structure `ks`.
+
+`(eval-phi ks phi :counter-expl` returns a counterexample if the formula is not true.  
+The counterexample is a vector of ints indexing the nodes in the given
+Kripke structure beginning with index `1`.
+
 ### Büchi automaton and satisfiability of LTL formulas
 
 Namespaces `lwb.ltl.buechi`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.buechi.html) and
@@ -198,5 +223,3 @@ In namespace `lwb.ltl.buechi`:
 
 `(ks->ba ka)` given the Kripke structure `ks` we construct a corresponding Büchi automaton `ba`.
 
-`(ba->Graph)` from a Büchi automaton as a Clojure data structure a 
-corresponding object of type Graph of LTL2Buchi is build.
