@@ -159,7 +159,7 @@ The function for step 1 is defined in namespace `lwb.ltl.buechi`:
 
 `(ks->ba ka)` given the Kripke structure `ks` we construct a corresponding Büchi automaton `ba`.
 
-For step2 we use the library LTL2 Buchi, see the follwong section
+For step2 we use the library LTL2 Buchi, see the following section.
 
 Step 3 is part of the function `eval-phi` defined in namespace `lwb.ltl.eval`:
 
@@ -216,10 +216,4 @@ nil otherwise.
 `(sat? phi)` Is `phi` satisfiable?
 
 `(valid? phi)` Is `phi` valid?
-
-### Constructing a Büchi automaton from a given Kripke structure
-
-In namespace `lwb.ltl.buechi`:
-
-`(ks->ba ka)` given the Kripke structure `ks` we construct a corresponding Büchi automaton `ba`.
 
