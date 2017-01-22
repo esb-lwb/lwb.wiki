@@ -163,9 +163,9 @@ For step2 we use the library LTL2 Buchi, see the following section.
 
 Step 3 is part of the function `eval-phi` defined in namespace `lwb.ltl.eval`:
 
-`(eval-phi ks phi)` checks whether the LTL formula `phi` is true in the Kripke structure `ks`.
+`(eval-phi phi ks)` checks whether the LTL formula `phi` is true in the Kripke structure `ks`.
 
-`(eval-phi ks phi :counter-expl` returns a counterexample if the formula is not true.  
+`(eval-phi phi ks :counterexample` returns a counterexample if the formula is not true.  
 The counterexample is a vector of states in the Kripke structure.
 
 ### Büchi automaton and satisfiability of LTL formulas
