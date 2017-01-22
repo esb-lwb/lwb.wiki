@@ -166,8 +166,7 @@ Step 3 is part of the function `eval-phi` defined in namespace `lwb.ltl.eval`:
 `(eval-phi ks phi)` checks whether the LTL formula `phi` is true in the Kripke structure `ks`.
 
 `(eval-phi ks phi :counter-expl` returns a counterexample if the formula is not true.  
-The counterexample is a vector of ints indexing the nodes in the given
-Kripke structure beginning with index `1`.
+The counterexample is a vector of states in the Kripke structure.
 
 ### Büchi automaton and satisfiability of LTL formulas
 
