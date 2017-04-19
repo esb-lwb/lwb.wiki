@@ -1,7 +1,7 @@
 [[Home|Home]]
 
 [[Propositional Logic|prop]]
-* [[Binary Decicion Diagrams|bdd]]
+* [[Binary Decision Diagrams|bdd]]
 * [[Examples|prop-examples]]
 
 [[Predicate Logic|pred]]
