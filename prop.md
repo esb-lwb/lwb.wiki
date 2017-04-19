@@ -1,8 +1,8 @@
-# Propositional Logic
+# Syntax, models and evaluation in propositional Logic
 
 Namespace `lwb.prop`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.html). 
 
-## Representation of propositions in Clojure
+## Syntax of formulas of propositional logic
 
 Atomic propositions, short atoms, are represented by Clojure symbols,
 e.g., `P` or `Q`.
@@ -14,7 +14,7 @@ A proposition is an atom or a constant, or an expression composed
 of boolean operators, propositional atoms and constants in the usual
 lispy syntax, e.g., `(impl P (impl Q P)`.
 
-## The operators of propositional logic
+### The operators of propositional logic
 
 operator | description | arity
 -------- | ----------- | -----
@@ -26,21 +26,36 @@ operator | description | arity
 `xor`    | exclusive or | binary
 `ite`    | if-then-else | ternary
 
-## Functions for propositions
-
-### Well-formed propositions
+### Well-formed formula
 
 Is `phi` a well-formed formula?   
 `(wff? phi)` returns true or false   
 `(wff? phi :msg)` returns true or a message on the error in `phi`.   
 e.g. `(wff? '(and A (or B C D))`
 
+### Visualization of the syntax tree of a formula
+
+`(texify phi filename)` generates a pdf file with the syntax tree of
+the given formula `phi`. `filename` is just the name of the file 
+to be generated without extension. The resulting files will have the 
+extensions `.tex` and `.pdf` respectively. 
+ 
+`texify` uses `texi2pdf` (hence a TeX installation) and `open`.
+
+## Models and evaluation of a formula
+
+### Models in propositional logic
+
+A model for a formula is a function from the atoms of the formula into the set of 
+the boolean values {true, false}.
+
 ### Evaluation of a formula
 
 `(eval-phi phi model)` evaluates the formula `phi` with the given model.        
-`model` must be a valuation `['atom1 true, 'atom2 false, ...]` for the
+`model` must be a map that binds truth values to the atoms of the formula
+ `{'atom1 true, 'atom2 false, ...}` for the
  atoms of `phi`.     
- `(eval-phi '(and P Q) '[P true, Q false]`
+ `(eval-phi '(and P Q) '{P true, Q false}`
  
 ### Truth table
 
@@ -59,7 +74,11 @@ Printing the truth table in pretty layout:
 `(ptt phi)` Pretty prints the truth table for `phi`.     
 e.g. `(ptt '(and P Q))`
 
-### Conjunctive normal form
+# Normal forms 
+
+Namespace `lwb.prop.nf`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.nf.html). 
+
+## Conjunctive normal form
 
 Transformation to conjunctive normal form   
 `(cnf phi)` transforms proposition `phi` to conjunctive normal form   
@@ -72,21 +91,22 @@ only literals, no constants --
 or the trivially true or false formulas; i.e. when transforming formula to cnf, we reduce it to this
 standard form.
 
-### Disjunctive normal form
+## Disjunctive normal form
 
 `(dnf phi)` transforms proposition `phi` to disjunctive normal form      
 `(dnf? phi)` checks whether `phi` is dnf       
 `(dnf? phi :msg)` checks whether `phi` is dnf, gives msg if not
 
-### Satisfiability 
+# Satisfiability 
 
 Namespace `lwb.prop.sat`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.sat.html). 
+
+## Tseitin transformation
 
 `(tseitin phi)` transforms `phi` to a proposition in cnf that is equivalent 
 to `phi` with respect to satisfiability.
      
-A model is a vector of the atoms of a proposition each one
-followed by an assigned truth value, e.g., `[p true q false]`      
+## Satisfiability 
 
 `(sat phi)` returns a model if `phi` is satisfiable, `nil` otherwise   
 `(sat phi :all)` returns a sequence of all satisfying models   
