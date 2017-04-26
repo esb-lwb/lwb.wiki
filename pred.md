@@ -114,14 +114,13 @@ Example for the relations between Shakespeare's characters:
 
 see `lwb.pred.examples.romeo`
 
-
 ## Functions for formulas
   
 ### Well-formed formulas
   
 Is `phi` a well-formed formulae with respect to the signature `sig`?   
 `(wff? phi sig)` returns true or false   
-`(wff? phi sig :msg)` returns true or a message on the error in `phi`.   
+`(wff? phi sig :exception-if-not)` returns true or an exception describing the error in `phi`.   
 
 ### Signature from model
 

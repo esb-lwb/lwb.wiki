@@ -30,7 +30,7 @@ release | second remains true until and including once first becomes true | bina
 
 Is `phi` a well-formed formula?   
 `(wff? phi)` returns true or false.   
-`(wff? phi :msg)` returns true or a message on the error in `phi`.   
+`(wff? phi :exception-if-not)` returns true or an exception describing the error in `phi`.   
 e.g. `(wff? '(always P))'`
 
 ### Negation normal form
@@ -52,7 +52,7 @@ e.g. `(nff '(always (finally P))`
 
 Is `phi` in negation normal form?      
 `(nnf? phi)` checks whether `phi` is nnf.     
-`(nnf? phi :msg)` checks whether `phi` is nnf, gives msg if not
+`(nnf? phi :exception-if-not)` checks whether `phi` is nnf, exception if not
 
 ### Visualisation of formulas
 

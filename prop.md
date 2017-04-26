@@ -30,7 +30,7 @@ operator | description | arity
 
 Is `phi` a well-formed formula?   
 `(wff? phi)` returns true or false   
-`(wff? phi :msg)` returns true or a message on the error in `phi`.   
+`(wff? phi :exception-if-not)` returns true or an exception describing the error in `phi`.   
 e.g. `(wff? '(and A (or B C D))`
 
 ### Visualization of the syntax tree of a formula
@@ -83,7 +83,7 @@ Namespace `lwb.prop.nf`, see [API documentation](https://rawgit.com/esb-dev/lwb/
 Transformation to conjunctive normal form   
 `(cnf phi)` transforms proposition `phi` to conjunctive normal form   
 `(cnf? phi)` checks whether `phi` is cnf     
-`(cnf? phi :msg)` checks whether `phi` is cnf, gives msg if not
+`(cnf? phi :exception-if-not)` checks whether `phi` is cnf, exception if not
 
 Conjunctive normal form in lwb is defined as a formula of the form
 `(and (or ...) (or ...) (or ...) ...)` where the clauses contain
@@ -95,7 +95,7 @@ standard form.
 
 `(dnf phi)` transforms proposition `phi` to disjunctive normal form      
 `(dnf? phi)` checks whether `phi` is dnf       
-`(dnf? phi :msg)` checks whether `phi` is dnf, gives msg if not
+`(dnf? phi :exception-if-not)` checks whether `phi` is dnf, exception if not
 
 # Satisfiability 
 
