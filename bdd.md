@@ -1,6 +1,6 @@
 # Binary Decision Diagrams
 
-Namespace `lwb.prop.bdd`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.bdd.html). 
+Namespace `lwb.prop.bdd`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.prop.bdd.html). 
 
 ## What are binary decision diagrams
 

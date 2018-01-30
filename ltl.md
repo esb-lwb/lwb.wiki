@@ -1,6 +1,6 @@
 # Linear Temporal Logic (LTL)
 
-Namespace `lwb.ltl`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.html). 
+Namespace `lwb.ltl`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.ltl.html). 
 
 ## Representation of propositions in Clojure
 
