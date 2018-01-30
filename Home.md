@@ -46,5 +46,6 @@ You must not remove this notice, or any other, from this software.
 
 ### Collaborators
 
-Markus Bader, Mathias Gutenbrunner, Daniel Kirsten, Jens Lehnhäuser, Juan Markowich, Marco Stephan, Tobias Völzel
+Markus Bader, Mathias Gutenbrunner, Daniel Kirsten, Jens Lehnhäuser, Juan Markowich, Marco Stephan, 
+Tobias Völzel, Nicola Justus, Marcel Hoppe
 
