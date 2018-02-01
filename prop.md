@@ -1,6 +1,6 @@
 # Syntax, models and evaluation in propositional Logic
 
-Namespace `lwb.prop`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.html). 
+Namespace `lwb.prop`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.prop.html). 
 
 ## Syntax of formulas of propositional logic
 
