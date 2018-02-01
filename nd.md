@@ -214,7 +214,11 @@ the current theorem storage.
 
 ## Examples
 
-- Proofs of classical theorems of the propositional logic: see 
+- Proofs of theorems of propositional logic: see [Examples propositional logic](nd-prop).
+- Proofs of theorems of predicate logic: see [Examples predicate logic](nd-pred).
+- Proofs of theorems of LTL: see [Examples LTL](nd-ltl).
+
+
 ## More about natural deduction
 
 A good book is _Proof and Disproof in Formal Logic_ by Richard Bornat.
