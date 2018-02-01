@@ -76,7 +76,7 @@ e.g. `(ptt '(and P Q))`
 
 # Normal forms 
 
-Namespace `lwb.prop.nf`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.nf.html). 
+Namespace `lwb.prop.nf`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.prop.nf.html). 
 
 ## Conjunctive normal form
 
@@ -99,7 +99,7 @@ standard form.
 
 # Satisfiability 
 
-Namespace `lwb.prop.sat`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.sat.html). 
+Namespace `lwb.prop.sat`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.prop.sat.html). 
 
 ## Tseitin transformation
 
@@ -116,10 +116,10 @@ to `phi` with respect to satisfiability.
 
 ### Cardinality constraints 
 
-Namespace `lwb.prop.cardinality`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.prop.cardinality.html). 
+Namespace `lwb.prop.cardinality`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.prop.cardinality.html). 
 
-`(min-kof k acoll)` -> a seq of clauses expressing that  at least k of the atoms in acoll are true    
-`(max-kof k acoll)` -> a seq of clauses expressing that  at most k of the atoms in acoll are true    
+`(min-kof k acoll)` -> a seq of clauses expressing that at least k of the atoms in acoll are true    
+`(max-kof k acoll)` -> a seq of clauses expressing that at most k of the atoms in acoll are true    
 `(kof k acoll)` -> a seq of clauses expressing that exactly k of the atoms in acoll are true    
 `(oneof acoll)` -> a seq of clauses expressing that exactly 1 atoms in acoll is true
 

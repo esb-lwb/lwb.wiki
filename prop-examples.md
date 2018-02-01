@@ -21,7 +21,7 @@ the puzzle
 
 ### Jabeh
 
-Namespace `lwb.prop.examples.sudoku`
+Namespace `lwb.prop.examples.jabeh`
 
 Look at [AMS Blog](http://blogs.ams.org/mathgradblog/2015/09/15/fresh-beginnings/) for rules and 
 more information about Jabeh.

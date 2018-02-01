@@ -63,7 +63,7 @@ e.g. `(texify '(always (finally P)) "infinitely-often"'`
 
 ### Kripke structures
 
-Namespace `lwb.ltl.kripke`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.kripke.html). 
+Namespace `lwb.ltl.kripke`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.ltl.kripke.html). 
 
 A Kripke structure is a map with the following keys:
 
@@ -170,8 +170,8 @@ The counterexample is a vector of states in the Kripke structure.
 
 ### Büchi automaton and satisfiability of LTL formulas
 
-Namespaces `lwb.ltl.buechi`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.buechi.html) and
-`lwb.ltl.sat`, see [API documentation](https://rawgit.com/esb-dev/lwb/master/docs/lwb.ltl.sat.html). 
+Namespaces `lwb.ltl.buechi`, see [API documentation](https://rawgit.com/esb-wlwb/lwb/master/docs/lwb.ltl.buechi.html) and
+`lwb.ltl.sat`, see [API documentation](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.ltl.sat.html). 
 
 Checking the satisfiability of LTL formulas and finding a model i.e. a Kripke structure is done in two steps:
 
