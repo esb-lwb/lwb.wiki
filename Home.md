@@ -1,7 +1,7 @@
 # lwb Logic WorkBench
 
-The Logic WorkBench (lwb) comprises tools for propositional and
-predicate logic. It is written in Clojure.
+The Logic WorkBench (lwb) comprises tools for propositional, predicate, and
+linear temporal logic. It is written in Clojure.
 
 lwb is a playground, it's work in progress.
 
@@ -46,5 +46,6 @@ You must not remove this notice, or any other, from this software.
 
 ### Collaborators
 
-Markus Bader, Mathias Gutenbrunner, Daniel Kirsten, Jens Lehnhäuser, Juan Markowich, Marco Stephan, Tobias Völzel
+Markus Bader, Mathias Gutenbrunner, Daniel Kirsten, Jens Lehnhäuser, Juan Markowich, Marco Stephan, 
+Tobias Völzel, Nicola Justus, Marcel Hoppe
 
