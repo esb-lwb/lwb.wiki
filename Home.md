@@ -15,7 +15,7 @@ lwb is a playground, it's work in progress.
 4. Activate the package by using the menu item `Packages/Logic Workbench/Toggle`
 
 You are now ready to explore all the functions 
-for propositional logic, prediacte logic or linear temporal logic.
+for propositional logic, predicate logic or linear temporal logic.
 
 The key combination `control-shift-t` evaluates the expression under the cursor
 in the REPL.
