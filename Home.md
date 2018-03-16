@@ -5,6 +5,37 @@ linear temporal logic. It is written in Clojure.
 
 lwb is a playground, it's work in progress.
 
+## Getting started
+
+#### Using lwb in atom
+
+1. Download atom from [atom.io](https://atom.io)
+2. Load the package `lwb-ui` in atom
+3. Set Autocomplete Characters in the Settings of bracket-matcher to `(), [], {}, "", “”, ‘’, «», ‹›`
+4. Activate the package by using the menu item `Packages/Logic Workbench/Toggle`
+
+You are now ready to explore all the functions 
+for propositional logic, prediacte logic or linear temporal logic.
+
+The key combination `control-shift-t` evaluates the expression under the cursor
+in the REPL.
+
+#### lwb in a Clojure development environment
+
+1. Clone lwb from [esb-lwb](https://github.com/esb-lwb/lwb) and create a project in your favorite
+setting for Clojure development
+2. Put the libraires `kodkod` and `ltl2buchi` into your local maven repository, 
+see [lwb/Dependencies](https://github.com/esb-lwb/lwb#dependencies) 
+
+You are now ready to play with the Logic Workbench
+
+#### Dependencies to other programms
+- Some functions of lwb use TeX, so using them you should have a running 
+TeX distribution on your machine. The TeX code that is generated in lwb uses the 
+following packages of TeX: `standalone.cls`,  `amssymb`, `MnSymbol`, `babel`, `tikz`, `tikz-qtree`, `logicproof`.
+- Some functions use [graphviz](https://www.graphviz.org) together with [dot2tex](https://ctan.org/pkg/dot2tex).
+
+
 ## Propositional Logic
 
 [[More about propositional logic|prop]]
