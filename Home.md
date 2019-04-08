@@ -68,6 +68,10 @@ following packages of TeX: `standalone.cls`,  `amssymb`, `MnSymbol`, `babel`, `t
 
 [[Examples of natural deduction in linear temporal logic |nd-ltl]]
 
+## Combinatory Logic
+
+[[More about combinatory logic|cl]]
+
 ### License
 
 The use and distribution terms for this software are covered by the Eclipse Public License 1.0, 
