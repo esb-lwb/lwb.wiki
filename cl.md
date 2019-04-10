@@ -2,6 +2,8 @@
 
 Library for playing with combinatory logic written in Clojure. 
 
+## Background
+
 ## Syntax
 
 ### Representation of combinatory logic in Clojure:
@@ -19,8 +21,11 @@ Library for playing with combinatory logic written in Clojure.
 5. A sterm is a symbol (i.e. a variable or a combinator) or a nested
 	 list of applications. In a term with all parentheses, the sterm is
 	 the element in the vector.
+	 
+The syntax is specified in [lwb.cl.spec.clj](https://rawgit.com/esb-lwb/lwb/master/docs/lwb.cl.spec.html). 	 
 
-Combinators are not built-in, but	were defined with `def-combinator`.
+The specification for combinators just defines the syntax. 
+Combinators are not built-in, but were defined with `def-combinator`.
 
 ## Functions
 
