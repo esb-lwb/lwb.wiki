@@ -1,9 +1,15 @@
 # Combinatory Logic - Examples
 
+## Booleans
+
+Namespace `lwb.cl.examples.booleans`
+
+Church encoding of booleans.
+
 ## Church numerals
     
 Namespace `lwb.cl.examples.numerals`
 
-Definition of Chruch numerals as well as successor, predecessor, addition and multiplication.
+Definition of Church numerals as well as successor, predecessor, addition and multiplication.
 The implementation is extremely slow, but it's particulary interessant to play with different
 versions of the operators. 
