@@ -43,6 +43,8 @@ Combinators are not built-in, but were defined with `def-combinator`.
 
 `(vfree?)`
 
+`(size term)`
+
 ### Handling of parentheses
 
 `(max-parens term)`
@@ -80,7 +82,6 @@ Combinators are not built-in, but were defined with `def-combinator`.
 ### Multi-step reduction
 
 `(weak-reduce term)`
-`(weak-reduce term limit)`
 
 ### Bracket abstraction
 
@@ -98,5 +99,4 @@ Combinators are not built-in, but were defined with `def-combinator`.
 ## Collections of pre-defined combinators
 
 `(def-combinators-ski)`
-`(def-combinators-birds)`
 
