@@ -18,4 +18,5 @@
 * [[Examples LTL|nd-ltl]]
  
 [[Combinatory Logic|cl]]
+* [[Interactive Combinatory Logic|cl-rexamplesepl]]
 * [[Examples|cl-examples]]
