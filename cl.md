@@ -275,7 +275,7 @@ to which they both weakly reduce. This is guaranteed by the _Church-Rosser theor
 
 The reflexive transitive symmetric closue of one-step reduction is called _weak equality_. Since 
 this relation is symmetric, we have expansions too. We can perform expansions in the interactive 
-repl for combinatory logic, see [Interactive combinatory logic](cl-repl.md).
+repl for combinatory logic, see [Interactive combinatory logic](cl-repl).
 
 ### Bracket abstraction
 
@@ -295,3 +295,6 @@ repl for combinatory logic, see [Interactive combinatory logic](cl-repl.md).
 `(def-combinators-ski)`
 `(def-combinatory-birds)`
 
+## Examples
+
+See [Examples for Combinatory Logic](cl-examples).
