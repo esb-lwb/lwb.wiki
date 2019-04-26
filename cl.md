@@ -194,15 +194,61 @@ The functions `(comb-concat term_1 term_2 .... term_n)` produces the concatenati
 
 ### Definition of combinators
 
-`(def-combinator redex effect)`
+There are no built-in combinators. Combinators are defined using the function `(def-combinator redex effect)`.
+`def-combinator` stores the defined combinator in the global storage for combinators indexed by a keyword, that's formed 
+from the name of the first symbol in the given `redex`. An already defined combinator with the same key will be overwritten.
 
-`(comb-defined? comb-key)`
+```
+(def-combinator '[S x y z] '[x z (y z)])
+(def-combinator '[K x y] '[x])
+(def-combinator '[I x] '[x])
 
-`(show-combinator comb-key)`
+; but
 
-`(show-combinators)`
+(def-combinator '[x y z] '[x (y z)])
+; Syntax error (AssertionError).
+; Redex '[x y z]' has no combinator!
+```
 
-`(reset-combinators)`
+We have some more function to inspect the global storage of combinators.
+
+- `(comb-defined? comb-key)`
+- `(show-combinator comb-key)`
+- `(show-combinators)`
+
+```
+(comb-defined? :S)
+; => true
+(comb-defined? :Y)
+; => false
+(comb-defined? 'I)
+; => false
+
+(show-combinator :K)
+; K := [K x y] -> [x] 
+; => nil
+(show-combinator :Y)
+; No combinator with key ':Y' defined.
+; => nil
+
+(show-combinators)
+; --- Defined combinators --------
+; I  := [I x] -> [x]
+; K  := [K x y] -> [x]
+; S  := [S x y z] -> [x z (y z)]
+; --------------------------------
+; => nil
+```
+
+`(reset-combinators)` clears the combinator storage.
+
+```
+(reset-combinators)
+; => {}
+(show-combinators)
+; There are no combinators defined yet!
+; => nil
+```
 
 ### One-step reduction and expansion
 
@@ -214,7 +260,22 @@ The functions `(comb-concat term_1 term_2 .... term_n)` produces the concatenati
 
 ### Multi-step reduction
 
+The reflexive transitive closure of the one-step reduction relation is called _weak reduction_.
+
+"The idea that every function can be viewed as unary is not reﬂected by weak reduction, and that 
+is why this relation is called “weak.” Neither the axioms for combinators nor one-step reduction 
+gives any hint as to how to compute with a term in which a combinator is followed by fewer terms
+than its arity." [Bimbó, p.14] 
+
+There may be several possibilities of one-step reductions in a given term. But the choice of the
+order of the steps does not matter: If a term weakly reduces to R₁ and R₂, then there is a term 
+to which they both weakly reduce. This is guaranteed by the _Church-Rosser theorem_.
+
 `(weak-reduce term)`
+
+The reflexive transitive symmetric closue of one-step reduction is called _weak equality_. Since 
+this relation is symmetric, we have expansions too. We can perform expansions in the interactive 
+repl for combinatory logic, see [Interactive combinatory logic](cl-repl.md).
 
 ### Bracket abstraction
 
@@ -232,4 +293,5 @@ The functions `(comb-concat term_1 term_2 .... term_n)` produces the concatenati
 ## Collections of pre-defined combinators
 
 `(def-combinators-ski)`
+`(def-combinatory-birds)`
 
