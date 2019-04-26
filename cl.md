@@ -46,7 +46,7 @@ Combinators are not built-in, but were defined with `def-combinator`.
 
 ### Syntax
 
-#### combinator?`and variable?
+#### combinator? and variable?
 The function `(combinator? symb)` checks whether `symb`is a combinator.
 Caveat: The check is purely syntactic, i.e. it may be true, even the combinator
 is not yet defined.
@@ -133,11 +133,11 @@ occur in `sterm`. The function is useful for bracket abstraction (see below).
 
 ### Handling of parentheses
 
-Application i.e. `(x y)` is left-associative in combinatory logic, therefore parentheses can safely be ommitted:
-a term `((x y) z)` may be written `(x y z). Furthermore the outer parentheses are usually ommitted too, giving `x y z`.
+Application i.e. `(x y)` is left-associative in combinatory logic, therefore parentheses can safely be omitted:
+a term `((x y) z)` may be written `(x y z)`. Furthermore the outer parentheses are usually omitted too, giving `x y z`.
 
 We have two functions for terms `(max-parens term)` and `(min-parens term)` that put all the parentheses to the term or
-takes them all away according to the mentiones rules.
+takes them all away according to the rules just mentioned.
 
 ```
 (max-parens '[(B x y) z])
@@ -161,14 +161,14 @@ takes them all away according to the mentiones rules.
 
 ### Subterms and substitution
 
-The function `(subterms term)` returns a sequence of all subterms of the term.
+The function `(subterms term)` returns a sequence of all subterms of a term.
 
 ```
 (subterms '[(((S M) M) (I (N P)))])
 ; => ([S M M (I (N P))] [S M M] [S M] [S] [M] [I (N P)] [I] [N P] [N] [P])
 ```
 
-The function `(subst term sterm sterm')` substitutes the sterm `sterm` in `term` by `sterm'`.
+The function `(subst term subterm subterm')` substitutes the subterm `subterm` in `term` by `subterm'`.
 
 ```
 (subst '[S K K x y] '[S K K] '[I])
