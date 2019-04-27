@@ -252,11 +252,49 @@ We have some more function to inspect the global storage of combinators.
 
 ### One-step reduction and expansion
 
-`(one-step-red term comb-key)`
-`(one-step-red term comb-key position)`
+The function `(one-step-red term comb-key)` uses the combinator identified by `comb-key` to
+reduce the term at the first position the combinator can be applied. In the second form of the
+function `(one-step-red term comb-key position)` one can determine the position at which the
+reduction will be applied. If no reduction is possible, the original term is returned.
 
-`(one-step-exp term comb-key)`
-`(one-step-exp term comb-key position)`
+```
+(one-step-red '[S x y z] :S)
+; => [x z (y z)]
+(one-step-red '[S x y] :S)
+; => [S x y]
+(one-step-red '[S (S x y z) b c] :S)
+; => [S x y z c (b c)]
+(one-step-red '[S (S x y z) b c] :S 2)
+; => [S (x z (y z)) b c]
+(one-step-red '[S (x z (y z)) b c] :S 1)
+; [x z (y z) c (b c)]
+```
+
+The reverse operation is the expansion of a term. The function `(one-step-exp term comb-key)`
+expandes the term using the specified combinator at position 1 in depth-first search beginning at the root.
+`(one-step-exp term comb-key position)` gives an explicit position for the expansion. If an expansion is not
+possible, the original term is returned.
+
+```
+(one-step-exp '[x z (y z)] :S)
+; => [S x y z]
+(one-step-exp '[x z (y z) c (b c)] :S)
+; => [S (x z (y z)) b c]
+(one-step-exp '[x z (y z) c (b c)] :S 2)
+; => [S x y z c (b c)] 
+```
+
+If a combinator is a cancellator like `K` for example, the expansion "invents" a fresh variable:
+
+``` 
+(one-step-exp '[x] :K)
+; => [K x _0]
+
+(one-step-exp '[x y] :K)
+; => [K (x y) _0]
+(one-step-exp '[x y] :K 3)
+; => [x (K y _0)]
+```
 
 ### Multi-step reduction
 
@@ -271,29 +309,180 @@ There may be several possibilities of one-step reductions in a given term. But t
 order of the steps does not matter: If a term weakly reduces to R₁ and R₂, then there is a term 
 to which they both weakly reduce. This is guaranteed by the _Church-Rosser theorem_.
 
-`(weak-reduce term)`
+The function `(weak-reduce term)` performs a stepwise weak reduction, using the first possible 
+reduction in a depth-first traversal of the term. The function can be affected by an option map
+with the keys 
+- `:limit int` sets a limit for the number of steps performed, no limit: 0, default: 100
+- `:timeout int` sets timeout in msecs 
+- `:trace boolean` output tacre of the steps?
+- `:cycle boolean` activate cycle detection? 
 
-The reflexive transitive symmetric closue of one-step reduction is called _weak equality_. Since 
+`weak-reduce` returns the reduced term together with a metadata map:
+- `:reduced` the reduced term
+- `:no-steps` number of steps during reduction
+- `:cycle` cycle detected?
+- `:steps` steps performed when cycle detected
+- `:overrun`run over limit?   
+
+###### Example 1: Reduction and Tracing
+```
+(weak-reduce '[S (S x y z) (S x y z) z])
+; => [x z (y z) z (x z (y z) z)]
+(weak-reduce '[S (S x y z) (S x y z) z] {:trace true})
+; 0: [S (S x y z) (S x y z) z]
+; 1: [S x y z z (S x y z z)]
+; 2: [x z (y z) z (S x y z z)]
+; 3: [x z (y z) z (x z (y z) z)]
+; => [x z (y z) z (x z (y z) z)]
+```
+
+###### Example 2: A never ending reduction
+```
+; example 2
+(weak-reduce '[S I I (S I I)])
+(meta (weak-reduce '[S I I (S I I)]))
+; {:reduced ((I (I (I (I ((S I) I))))) (I (I (I (I (I (I (I (I (I (I (I (I (I ((S I) I))))))))))))))),
+;  :no-steps 100,
+;  :cycle :unknown,
+;  :overrun true}
+```
+In this example, we get an infinite step of reduction with a pulsating but all in all increasing size of terms.
+There is actually another possible series of steps which ends in a cycle. This can best be 
+seen in the interactive reduction in [Interactive Combinatory Logic](cl-repl):
+
+```
+(session '[S I I (S I I)])
+; --- Current session -----------------
+;     1: [S I I (S I I)]  [:given]
+; -------------------------------------
+(red :S)
+(red :I)
+(red :I)
+; --- Current session -------------------------
+;     0: [S I I (S I I)]          [:given]
+;     1: [I (S I I) (I (S I I))]  [:red :S 1]
+;     2: [S I I (I (S I I))]      [:red :I 1]
+;     3: [S I I (S I I)]          [:red :I 1]
+; ---------------------------------------------
+```
+
+In the interactive session, at step 3, we used `I` for the one-step reduction whereas the algorithm for
+weak reduction uses `:S`:
+
+```
+(weak-reduce '[S I I (S I I)] {:limit 3 :trace true})
+; 0: [S I I (S I I)]
+; 1: [I (S I I) (I (S I I))]
+; 2: [S I I (I (S I I))]
+; 3: [I (I (S I I)) (I (I (S I I)))]
+; => [I (I (S I I)) (I (I (S I I)))]
+```
+
+###### Example 3: Cycle detection
+``` 
+(def-combinator '[W x y] '[x y y])
+
+(meta (weak-reduce '[W I (W I)]))
+; => {:reduced ((W I) (W I)), :no-steps 100, :cycle :unknown, :overrun true}
+
+(weak-reduce '[W I (W I)] {:cycle true})
+; => [W I (W I)]
+
+(weak-reduce '[W I (W I)] {:cycle true :trace true})
+; 0: [W I (W I)]
+; 1: [I (W I) (W I)]
+; 2: [W I (W I)]
+; => [W I (W I)]
+``` 
+
+###### Example 4: A fixpoint combinator
+
+A combinator like 'Y' will run forever, unless we limit the number of steps or we set a timeout:
+
+``` 
+(def-combinator '[Y x] '[x (Y x)])
+
+(weak-reduce '[Y x])
+; => a very long expression
+
+(weak-reduce '[Y x] {:limit 5})
+; => [x (x (x (x (x (Y x)))))]
+
+(weak-reduce '[Y x] {:timeout 1000 :limit 0})
+; Syntax error (ExceptionInfo)
+; Timeout after 1000 msecs.
+```
+
+The reflexive transitive symmetric closure of one-step reduction is called _weak equality_. Since 
 this relation is symmetric, we have expansions too. We can perform expansions in the interactive 
 repl for combinatory logic, see [Interactive combinatory logic](cl-repl).
 
 ### Bracket abstraction
 
-#### Algorithms
+Given a term `T` with a variable `x`, bracket abstraction gives a term `[x]T` with the property that
+`([x]T P)` doesn't have the variable `x` anymore and that it has the same effect as the substitution 
+of `x` by `P` in the original term.
 
-`(curry-naive var sterm)`
-`(curry-weak var sterm)`
-`(curry-eta var sterm)`
+Example: 
+``` 
+(abstract '[x] '[K x y])
+; => [S K (K y)]
 
-#### Abstraction
+(weak-reduce '[S K (K y) P])
+; => P
 
-`(abstract var-vec term)`
-`(abstract var-vec term algo)`
+(weak-reduce (subst '[K x y] '[x] '[P]))
+; => P
+```
+
+Bracket abstraction is used to show that a set of combinators is combinatorially complete. Using our algorithms
+we see that the set `#{S K I}` is a base, and since `I = S K K`, the combinators `S` and `K` suffices. 
+
+##### Algorithms
+
+There a several algorithms for bracket abstraction. They depend on the base and on the types of reductions.
+In our implementation three algorithms are defined using `S K I` as base:
+
+- `(curry-naive var sterm)`
+- `(curry-weak var sterm)`
+- `(curry-eta var sterm)`
+
+More about the three algorithms in:
+Jonathan P. Seldin: _The search for a reduction in combinatory logic equivalent to λβ-reduction_,
+in: Theoretical Computer Science 412 (2011), 4905-4918
+and
+Haskell B. Curry and Robert Feys: _Combinatory Logic I_, Amsterdam 1958. 
+
+For implementing another algorithm for bracket abstraction, one can follow the examples of the implementation
+of the three algorithms above.
+
+##### Abstraction
+
+The function `(abstract var-vec term)` performs bracket abstraction with the algorithm `curry-eta` for all the
+variables in the given vector `var-vec`. `(abstract var-vec term algo)` allows to explicitly determine the
+algorithm to use.
+
+```
+(abstract '[x y z] '[x z (y z)])
+; => S
+(abstract '[x y] '[y x])
+; => [S (K (S I)) K]
+(abstract '[x y] '[y x] curry-weak)
+; => [S (K (S I)) (S (K K) I)]
+(abstract '[x y] '[y x] curry-naive)
+; => [S (S (K S) (K I)) (S (K K) I)]
+
+(weak-reduce '[S (K (S I)) K a b])
+; => [b a]
+
+```
 
 ## Collections of pre-defined combinators
 
-`(def-combinators-ski)`
-`(def-combinatory-birds)`
+Finally we have pre-defined combinators
+
+- `(def-combinators-ski)` the combinators for skiing.
+- `(def-combinatory-birds)` all the combinator birds from Raymong Smullyan.
 
 ## Examples
 
