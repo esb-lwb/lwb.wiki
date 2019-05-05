@@ -250,6 +250,27 @@ We have some more function to inspect the global storage of combinators.
 ; => nil
 ```
 
+There is a variant of `def-combinator` which gives the defined combinator a nickname.
+In the following example, we define `S`, `K` and `I` with the terms that Schönfinkel gave them
+as nicknames:
+
+````
+(def-combinator '[I x] '[x] "Identitätsfunktion")
+(def-combinator '[K x y] '[x] "Konstanzfunktion")
+(def-combinator '[S x y z] '[x z (y z)] "Verschmelzungsfunktion")
+(show-combinators)
+````
+
+The result is:
+
+````
+--- Defined combinators --------
+I  := [I x] -> [x]               'Identitätsfunktion'
+K  := [K x y] -> [x]             'Konstanzfunktion'
+S  := [S x y z] -> [x z (y z)]   'Verschmelzungsfunktion'
+--------------------------------
+````
+
 ### One-step reduction and expansion
 
 The function `(one-step-red term comb-key)` uses the combinator identified by `comb-key` to
