@@ -1,6 +1,6 @@
 # Combinatory Logic - Examples
 
-## To Mock a Mocxkingbird
+## To Mock a Mockingbird
 
 Namespace `lwb.cl.examples.smullyan`
 
