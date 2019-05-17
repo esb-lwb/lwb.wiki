@@ -1,5 +1,11 @@
 # Combinatory Logic - Examples
 
+## To Mock a Mocxkingbird
+
+Namespace `lwb.cl.examples.smullyan`
+
+Examples from the book "How to Mock a Mockingbrid and Other Logic Puzzles" from Raymond M. Smullyan
+
 ## Booleans
 
 Namespace `lwb.cl.examples.booleans`
