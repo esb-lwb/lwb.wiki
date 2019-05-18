@@ -72,6 +72,9 @@ following packages of TeX: `standalone.cls`,  `amssymb`, `MnSymbol`, `babel`, `t
 
 [[More about combinatory logic|cl]]
 
+[[Interactive Combinatory Logic|cl-repl]]
+
+[[Examples|cl-examples]]
 
 ### License
 
