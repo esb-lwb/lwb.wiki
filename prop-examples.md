@@ -9,6 +9,13 @@ Namespace `lwb.prop.examples.coloring`
 A formula is constructed which expresses that a planar map can be colored by a set of colors.
 As an example, we show that 3 colors suffice for a map of the states and territories of Australia.
 
+### Feature models
+
+Namespace `lwb.prop.examples.feature-model`
+
+Domain specific language for feature models in lwb together with the
+transformation of feature models to formulas of  propositional logic.
+
 ### Sudoku 
 
 Namespace `lwb.prop.examples.sudoku`
