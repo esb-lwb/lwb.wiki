@@ -7,6 +7,7 @@ lwb is a playground, it's work in progress.
 
 ## Getting started
 
+<!-- not maintained anymore
 #### Using lwb in atom
 
 1. Download atom from [atom.io](https://atom.io)
@@ -18,7 +19,7 @@ You are now ready to explore all the functions
 for propositional logic, predicate logic, linear temporal logic, and combinatory logic.
 
 The key combination `control-shift-t` evaluates the expression under the cursor
-in the REPL.
+in the REPL.-->
 
 #### lwb in a Clojure development environment
 
