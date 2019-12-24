@@ -15,6 +15,8 @@ lwb is a playground, it's work in progress.
 3. Set Autocomplete Characters in the Settings of bracket-matcher to `(), [], {}, "", “”, ‘’, «», ‹›`
 4. Activate the package by using the menu item `Packages/Logic Workbench/Toggle`
 
+October 2019: The package manager of atom installs not the right version of ink. You should use revision 0.10.10 of ink. And: You should have installed leiningen on your machine. 
+
 You are now ready to explore all the functions 
 for propositional logic, predicate logic, linear temporal logic, and combinatory logic.
 
