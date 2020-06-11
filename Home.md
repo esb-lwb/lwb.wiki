@@ -7,21 +7,17 @@ lwb is a playground, it's work in progress.
 
 ## Getting started
 
-<!-- not maintained anymore
-#### Using lwb in atom
+#### Using lwb in lwb-gui, a simple GUI for lwb
 
-1. Download atom from [atom.io](https://atom.io)
-2. Load the package `lwb-ui` in atom
-3. Set Autocomplete Characters in the Settings of bracket-matcher to `(), [], {}, "", “”, ‘’, «», ‹›`
-4. Activate the package by using the menu item `Packages/Logic Workbench/Toggle`
-
-October 2019: The package manager of atom installs not the right version of ink. You should use revision 0.10.10 of ink. And: You should have installed leiningen on your machine. 
+1. Download lwb-gui from [github](https://github.com/esb-lwb/lwb-gui/releases)
+2. Follow the documentation on [github](https://github.com/esb-lwb/lwb-gui) to start the GUI
+3. Choose Session > New... in the menu and choose the part of lwb you like to use
 
 You are now ready to explore all the functions 
 for propositional logic, predicate logic, linear temporal logic, and combinatory logic.
 
 The key combination `control-shift-t` evaluates the expression under the cursor
-in the REPL.-->
+in the REPL.
 
 #### lwb in a Clojure development environment
 
