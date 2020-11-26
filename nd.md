@@ -206,6 +206,9 @@ given id into the given file.
 `(import-theorems filename)` imports the theorems in the given file into
 the current theorem storage.
 
+`(show-proof id)` shows the proof of a previously exported theorem
+provided it's loaded in the current logic via `load-logic`.
+
 ### TeX support
 
 `(texify)` generates TeX code of the current proof
