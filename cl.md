@@ -335,7 +335,7 @@ reduction in a depth-first traversal of the term. The function can be affected b
 with the keys 
 - `:limit int` sets a limit for the number of steps performed, no limit: 0, default: 100
 - `:timeout int` sets timeout in msecs 
-- `:trace boolean` output tacre of the steps?
+- `:trace boolean` output trace of the steps?
 - `:cycle boolean` activate cycle detection? 
 
 `weak-reduce` returns the reduced term together with a metadata map:
@@ -343,7 +343,7 @@ with the keys
 - `:no-steps` number of steps during reduction
 - `:cycle` cycle detected?
 - `:steps` steps performed when cycle detected
-- `:overrun`run over limit?   
+- `:overrun` run over limit?   
 
 ###### Example 1: Reduction and Tracing
 ```
