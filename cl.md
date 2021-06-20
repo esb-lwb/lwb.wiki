@@ -196,7 +196,7 @@ The functions `(comb-concat term_1 term_2 .... term_n)` produces the concatenati
 
 There are no built-in combinators. Combinators are defined using the function `(def-combinator redex effect)`.
 `def-combinator` stores the defined combinator in the global storage for combinators indexed by a keyword, that's formed 
-from the name of the first symbol in the given `redex` (_Redex_ comes from <i>red<i/>ucible <i>ex<i/>pression).
+from the name of the first symbol in the given `redex` (_Redex_ comes from <i>red</i>ucible <i>ex</i>pression).
 An already defined combinator with the same key will be overwritten.
 
 ```
