@@ -55,7 +55,7 @@ the boolean values {true, false}.
 `model` must be a map that binds truth values to the atoms of the formula
  `{'atom1 true, 'atom2 false, ...}` for the
  atoms of `phi`.     
- `(eval-phi '(and P Q) '{P true, Q false}`
+ `(eval-phi '(and P Q) '{P true, Q false})`
  
 ### Truth table
 
