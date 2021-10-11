@@ -28,7 +28,7 @@ see [lwb/Dependencies](https://github.com/esb-lwb/lwb#dependencies)
 
 You are now ready to play with the Logic Workbench
 
-#### Dependencies to other programms
+#### Dependencies to other programs
 - Some functions of lwb use TeX, so using them you should have a running 
 TeX distribution on your machine. The TeX code that is generated in lwb uses the 
 following packages of TeX: `standalone.cls`,  `amssymb`, `MnSymbol`, `babel`, `tikz`, `tikz-qtree`, `logicproof`.
