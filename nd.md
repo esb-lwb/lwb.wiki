@@ -192,7 +192,7 @@ id into the current theorem storage. That's useful to use subproofs.
 
 `(show-rules)` prints the rules of the current logic.
 
-`(show-theorem)` prints the already proved and exported theorems 
+`(show-theorems)` prints the already proved and exported theorems 
 of the current logic.
 
 ### Export
